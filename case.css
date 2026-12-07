@@ -18,6 +18,8 @@
 .cs-media img, .cs-media video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0% 0%; }
 .cs-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; background: var(--cover); }
 .cs-ph span { font-size: 14px; line-height: 16px; font-weight: 500; color: var(--faint); max-width: 28em; }
+/* a quote: the words in the goal style, who said it in a small grey label under them */
+.cs-quote blockquote { margin: 0; }
 .cs-count { font-weight: 400; color: var(--muted); margin-left: 6px; }
 .cs-media.contain img { object-fit: contain; background: #FFFFFF; }
 /* transparent device mockups: show the whole image on the theme's cover color */
@@ -58,6 +60,7 @@
   .cs-p, .cs-row-t, .cs-row-d, .cs-list li, .cs-why { font-size: calc(20 * var(--p)); line-height: calc(32 * var(--p)); }
   .cs-tldr { font-size: calc(24 * var(--p)); line-height: calc(32 * var(--p)); }
   .cs-goal, .cs-dt { font-size: calc(32 * var(--p)); line-height: calc(40 * var(--p)); }
+  .cs-quote figcaption { margin-top: calc(24 * var(--p)); }
   .cs-list { gap: calc(24 * var(--p)); }
   .cs-list.cs-tight { gap: 0; }
   .cs-tight li { line-height: calc(40 * var(--p)); }
@@ -97,6 +100,7 @@
   .cs-row-d { margin-bottom: 8px; }
   .cs-tldr { font-size: 18px; line-height: 28px; }
   .cs-goal, .cs-dt { font-size: 24px; line-height: 32px; }
+  .cs-quote figcaption { margin-top: 16px; }
   .cs-list { gap: 16px; }
   .cs-list.cs-tight { gap: 4px; }
   .cs-why { margin-top: 12px; }
