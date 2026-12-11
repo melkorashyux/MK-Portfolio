@@ -64,8 +64,8 @@
   .cs-list { gap: calc(24 * var(--p)); }
   .cs-list.cs-tight { gap: 0; }
   .cs-tight li { line-height: calc(28 * var(--p)); padding-block: calc(4 * var(--p)); }
-  .cs-why { margin-top: calc(24 * var(--p)); }
-  .cs-list.cs-minds { display: grid; grid-template-columns: subgrid; column-gap: calc(32 * var(--p)); row-gap: 0; }
+  .cs-why { margin-top: calc(16 * var(--p)); }
+  .cs-list.cs-minds { display: grid; grid-template-columns: subgrid; column-gap: calc(32 * var(--p)); row-gap: 0; align-content: start; }   /* start: rows keep their own height instead of stretching to fill the area */
   .cs-minds li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; column-gap: calc(32 * var(--p)); }
   .cs-minds li b { grid-column: 1 / span 3; }
   .cs-minds li span { grid-column: 4 / span 9; }
@@ -73,12 +73,12 @@
   .pn-t { font-size: calc(32 * var(--p)); line-height: calc(40 * var(--p)); }
   .pn { gap: calc(8 * var(--p)); align-self: end; }
 
-  /* hero title: 120/72, shift -7 (measured for Geist, recheck for Switzer) onto the module's bottom edge */
-  .cs-h1 { font-size: calc(120 * var(--p)); line-height: calc(72 * var(--p)); top: calc(-7 * var(--p)); text-align: center; white-space: nowrap; }
+  /* hero title: 120/72, Switzer's baseline lands 80px into the line, shift -8 onto the module's bottom edge */
+  .cs-h1 { font-size: calc(120 * var(--p)); line-height: calc(72 * var(--p)); top: calc(-8 * var(--p)); text-align: center; white-space: nowrap; }
   .center { text-align: center; }
   /* a stat uses the page title style: 120/72 on one module row, baseline on the module's bottom edge */
-  .cs-stat { font-size: calc(120 * var(--p)); line-height: calc(72 * var(--p)); top: calc(-7 * var(--p)); white-space: nowrap; }
-  .cs-next { font-size: calc(88 * var(--p)); line-height: calc(72 * var(--p)); top: calc(5 * var(--p)); text-align: center; white-space: nowrap; }
+  .cs-stat { font-size: calc(120 * var(--p)); line-height: calc(72 * var(--p)); top: calc(-8 * var(--p)); white-space: nowrap; }
+  .cs-next { font-size: calc(88 * var(--p)); line-height: calc(72 * var(--p)); top: calc(4 * var(--p)); text-align: center; white-space: nowrap; }
 
   /* the shared footer from home.css, placed inside this page's last section */
   .case .ftitle { grid-area: 1 / 1 / span 1 / span 12; }
@@ -117,7 +117,14 @@
   .case .contact { padding-top: 56px; }
 }
 
-/* decision / feature title owns one module row: label (16) + title (40) = 56px, so the description
-   starts 48px lower, exactly on the next module row (104px). Phones keep a single baseline (8px). */
-.cs-dt + .cs-p { margin-top: 8px; }
-@media (min-width: 900px) { .cs-dt + .cs-p { margin-top: calc(48 * var(--p)); } }
+/* ---------- spacing rules ----------
+   One scale on the 4px grid:
+   8   a label and what it labels (label → title, label → value, label → text)
+   24  a title to its text (16 on phones)
+   16  a paragraph to the paragraph that follows it (12 on phones) */
+.cs-label + .cs-dt, .cs-label + .cs-value { margin-top: 8px; }
+.cs-dt + .cs-p { margin-top: 16px; }
+@media (min-width: 900px) {
+  .cs-label + .cs-dt, .cs-label + .cs-value { margin-top: calc(8 * var(--p)); }
+  .cs-dt + .cs-p { margin-top: calc(24 * var(--p)); }
+}
