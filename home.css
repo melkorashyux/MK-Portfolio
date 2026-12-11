@@ -1,6 +1,6 @@
 /* Home page. Editorial spec on a 1440 frame:
    12 columns x 72px, 32px gutters, 112px margins (1216 content),
-   rows 72px + 32px gutter (104px step), 8px baseline. Geist only.
+   rows 72px + 32px gutter (104px step), 8px baseline. Switzer only.
    Desktop sizes are written in --p units (1px at 1440 wide) so the whole grid scales down evenly on smaller screens. */
 
 :root {
@@ -10,7 +10,7 @@
   --muted: #5E636B;
   --faint: #959AA2;
   --cover: #E6E8EC;
-  --font: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --font: "Switzer", "Helvetica Neue", Arial, sans-serif;
   color-scheme: light;
 }
 
@@ -35,11 +35,11 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .mk { display: block; height: auto; }
 .mk svg { display: block; width: 100%; height: auto; }
 .small { font-weight: 500; color: var(--muted); }
-.name { font-weight: 600; letter-spacing: -0.055em; }
-.sub { font-weight: 600; letter-spacing: -0.04em; }
+.name { font-weight: 600; letter-spacing: -0.04em; }
+.sub { font-weight: 600; letter-spacing: -0.03em; }
 /* type system: three weights only (400 regular, 500 medium, 600 semibold); grey is done with color, not thin weights */
 .desc { font-weight: 400; color: var(--muted); letter-spacing: -0.02em; }
-.ftitle { font-weight: 600; letter-spacing: -0.055em; }
+.ftitle { font-weight: 600; letter-spacing: -0.04em; }
 .cta {
   display: flex; align-items: center; justify-content: center;
   background: var(--ink); color: #FFFFFF; border-radius: 999px;
@@ -54,17 +54,17 @@ a.cover:hover img { transform: scale(1.02); }
 .cover .small { font-weight: 500; }
 .card-meta { display: flex; flex-direction: column; }
 .card-kicker { font-weight: 500; color: var(--muted); }
-.card-title { font-weight: 600; letter-spacing: -0.04em; }
+.card-title { font-weight: 600; letter-spacing: -0.03em; }
 .card-desc { font-weight: 400; color: var(--soft); }
 /* unfinished case studies: no link, a quiet tag next to the title */
 .soon-tag { display: inline-block; vertical-align: middle; position: relative; top: -0.12em; margin-left: 0.4em; padding: 0.4em 0.75em; border-radius: 999px; background: var(--cover); color: var(--muted); font-size: 13px; line-height: 1; font-weight: 500; letter-spacing: 0; white-space: nowrap; }
-.section-title { font-weight: 500; letter-spacing: -0.045em; }
+.section-title { font-weight: 500; letter-spacing: -0.04em; }
 .about-text { font-weight: 400; }
 .xp li { font-weight: 400; }
 .xp { list-style: none; }
 .xp li { display: flex; }
 .xp .year { flex-shrink: 0; font-weight: 400; color: var(--muted); }
-.links { display: flex; font-weight: 500; color: var(--muted); }
+.links { display: flex; font-weight: 400; color: var(--muted); }
 .links a:hover { color: var(--ink); }
 .loc { color: var(--muted); font-weight: 500; }
 .loc-time { font-variant-numeric: tabular-nums; }
@@ -99,12 +99,12 @@ a.cover:hover img { transform: scale(1.02); }
   .h-nav a { align-self: center; justify-self: center; white-space: nowrap; }
   .h-nav a:nth-child(1) { grid-area: 1 / 10; } .h-nav a:nth-child(2) { grid-area: 1 / 11; } .h-nav a:nth-child(3) { grid-area: 1 / 12; }
 
-  /* centered hero. Name 120/72: Geist's baseline lands 79px into the line, shift -7 onto the module's bottom edge.
+  /* centered hero. Name 120/72: shift -7 (measured for Geist, recheck for Switzer) onto the module's bottom edge.
      Row 4 holds the title (32/40) and the description (24/32, Regular). Button on row 6, location on row 7. */
   .name { grid-area: 3 / 1 / span 1 / span 12; font-size: calc(120 * var(--p)); line-height: calc(72 * var(--p)); top: calc(-7 * var(--p)); text-align: center; white-space: nowrap; }
   .sub { grid-area: 4 / 1 / span 1 / span 12; align-self: start; font-size: calc(32 * var(--p)); line-height: calc(40 * var(--p)); top: calc(4 * var(--p)); text-align: center; white-space: nowrap; }
   .desc { grid-area: 4 / 1 / span 1 / span 12; align-self: start; font-size: calc(24 * var(--p)); line-height: calc(32 * var(--p)); top: calc(47 * var(--p)); font-weight: 400; text-align: center; white-space: nowrap; }
-  .cta { grid-area: 6 / 6 / span 1 / span 2; font-size: calc(24 * var(--p)); }
+  .cta { grid-area: 6 / 6 / span 1 / span 2; font-size: calc(24 * var(--p)); line-height: calc(32 * var(--p)); }
   .loc { grid-area: 7 / 1 / span 1 / span 12; align-self: start; top: calc(4 * var(--p)); text-align: center; }
 
   /* section titles: 48/48 Medium, shifted 7 so the baseline sits on the module's bottom edge */
@@ -123,7 +123,8 @@ a.cover:hover img { transform: scale(1.02); }
   /* About and Experience share one text style: 20px Regular, ink; years stay as the 14px grey label */
   .about-text { grid-area: 24 / 7 / span 3 / span 6; font-size: calc(20 * var(--p)); line-height: calc(32 * var(--p)); }
   .xp { grid-area: 24 / 1 / span 4 / span 6; }
-  .xp li { font-size: calc(20 * var(--p)); line-height: calc(40 * var(--p)); }
+  /* list rows are Body (20/32) with 4px above and below, so each row is still 40 */
+  .xp li { font-size: calc(20 * var(--p)); line-height: calc(32 * var(--p)); padding-block: calc(4 * var(--p)); }
   /* years take columns 1-2 plus the gutter, so every entry starts on column 3's left edge (208px) */
   .xp .year { flex-basis: calc(208 * var(--p)); font-size: calc(20 * var(--p)); }
 
@@ -146,10 +147,10 @@ a.cover:hover img { transform: scale(1.02); }
 
   .hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 72px; }
   .name { font-size: 48px; line-height: 56px; }
-  .sub { font-size: 22px; line-height: 32px; margin-top: 16px; }
-  .desc { font-size: 16px; line-height: 24px; margin-top: 8px; }
+  .sub { font-size: 24px; line-height: 32px; margin-top: 16px; }
+  .desc { font-size: 18px; line-height: 24px; margin-top: 8px; }
   .hero-actions { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 32px; }
-  .cta { height: 56px; padding-inline: 28px; font-size: 20px; }
+  .cta { height: 56px; padding-inline: 28px; font-size: 18px; line-height: 24px; }
 
   .section-title { font-size: 32px; line-height: 40px; }
   .work { display: flex; flex-direction: column; gap: 40px; padding-top: 96px; }

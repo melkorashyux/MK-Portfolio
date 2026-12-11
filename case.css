@@ -3,16 +3,16 @@
    Each section is its own grid; rows inside a section are counted from 1. */
 
 .cs-kicker { font-weight: 500; color: var(--muted); }
-.cs-h1 { font-weight: 600; letter-spacing: -0.055em; }
+.cs-h1 { font-weight: 600; letter-spacing: -0.04em; }
 .cs-tldr { font-weight: 400; letter-spacing: -0.02em; }
 .cs-label { font-weight: 500; color: var(--muted); }
 .cs-value { font-weight: 400; color: var(--ink); }
 .cs-p { font-weight: 400; color: var(--ink); }
 .cs-p.grey, .cs-row-d { color: var(--muted); }
-.cs-goal { font-weight: 600; letter-spacing: -0.04em; }
+.cs-goal { font-weight: 600; letter-spacing: -0.03em; }
 .cs-row-t, .cs-dt, .cs-stat, .cs-next { font-weight: 600; }
-.cs-row-t { letter-spacing: -0.01em; }
-.cs-dt { letter-spacing: -0.04em; }
+.cs-row-t { letter-spacing: 0; }
+.cs-dt { letter-spacing: -0.03em; }
 .cs-why b { font-weight: 600; }
 .cs-media { background: var(--cover); overflow: hidden; }
 .cs-media img, .cs-media video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0% 0%; }
@@ -24,7 +24,7 @@
 .cs-media.contain img { object-fit: contain; background: #FFFFFF; }
 /* transparent device mockups: show the whole image on the theme's cover color */
 .cs-media img.device { object-fit: contain; object-position: 50% 50%; }
-.cs-stat { letter-spacing: -0.06em; }
+.cs-stat { letter-spacing: -0.04em; }
 .cs-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .cs-list b { font-weight: 600; }
 .cs-tight li { font-weight: 400; }
@@ -32,14 +32,14 @@
 /* six minds: name in cols 1-3, question in cols 4-12, like the Findings rows */
 .cs-minds li { display: flex; flex-direction: column; }
 .cs-next-label { font-weight: 500; color: var(--muted); }
-.cs-next { letter-spacing: -0.055em; }
+.cs-next { letter-spacing: -0.04em; }
 .cs-next a:hover { text-decoration: none; opacity: 0.7; }
 /* previous / next case study: small grey label over a title; the title underlines on hover */
 .pn { display: flex; flex-direction: column; gap: 8px; }
 .pn:hover { text-decoration: none; }
 .pn.r { align-items: flex-end; text-align: right; }
 .pn-label { font-weight: 500; color: var(--muted); }
-.pn-t { font-weight: 600; letter-spacing: -0.04em; color: var(--ink); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: text-decoration-color .2s ease; }
+.pn-t { font-weight: 600; letter-spacing: -0.03em; color: var(--ink); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: text-decoration-color .2s ease; }
 .pn:hover .pn-t, .pn:focus-visible .pn-t { text-decoration-color: currentColor; }
 
 /* ---------- desktop ---------- */
@@ -63,7 +63,7 @@
   .cs-quote figcaption { margin-top: calc(24 * var(--p)); }
   .cs-list { gap: calc(24 * var(--p)); }
   .cs-list.cs-tight { gap: 0; }
-  .cs-tight li { line-height: calc(40 * var(--p)); }
+  .cs-tight li { line-height: calc(32 * var(--p)); padding-block: calc(4 * var(--p)); }
   .cs-why { margin-top: calc(24 * var(--p)); }
   .cs-list.cs-minds { display: grid; grid-template-columns: subgrid; column-gap: calc(32 * var(--p)); row-gap: 0; }
   .cs-minds li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; column-gap: calc(32 * var(--p)); }
@@ -73,12 +73,11 @@
   .pn-t { font-size: calc(32 * var(--p)); line-height: calc(40 * var(--p)); }
   .pn { gap: calc(8 * var(--p)); align-self: end; }
 
-  /* hero title: 120/72, Geist baseline 79px into the line, shift -7 onto the module's bottom edge */
+  /* hero title: 120/72, shift -7 (measured for Geist, recheck for Switzer) onto the module's bottom edge */
   .cs-h1 { font-size: calc(120 * var(--p)); line-height: calc(72 * var(--p)); top: calc(-7 * var(--p)); text-align: center; white-space: nowrap; }
   .center { text-align: center; }
-  .cs-stat { font-size: calc(200 * var(--p)); line-height: calc(176 * var(--p)); }
-  /* a word-sized stat: 120/72 on one module row, baseline on the module's bottom edge (like the page title) */
-  .cs-stat-word { font-size: calc(120 * var(--p)); line-height: calc(72 * var(--p)); top: calc(-7 * var(--p)); white-space: nowrap; }
+  /* a stat uses the page title style: 120/72 on one module row, baseline on the module's bottom edge */
+  .cs-stat { font-size: calc(120 * var(--p)); line-height: calc(72 * var(--p)); top: calc(-7 * var(--p)); white-space: nowrap; }
   .cs-next { font-size: calc(88 * var(--p)); line-height: calc(72 * var(--p)); top: calc(5 * var(--p)); text-align: center; white-space: nowrap; }
 
   /* the shared footer from home.css, placed inside this page's last section */
@@ -98,7 +97,7 @@
   .cs-value { font-size: 16px; line-height: 24px; margin-bottom: 8px; }
   .cs-p, .cs-row-t, .cs-row-d, .cs-list li, .cs-why { font-size: 16px; line-height: 24px; }
   .cs-row-d { margin-bottom: 8px; }
-  .cs-tldr { font-size: 18px; line-height: 28px; }
+  .cs-tldr { font-size: 18px; line-height: 24px; }
   .cs-goal, .cs-dt { font-size: 24px; line-height: 32px; }
   .cs-quote figcaption { margin-top: 16px; }
   .cs-list { gap: 16px; }
@@ -108,12 +107,11 @@
   .cs-pn { flex-direction: row !important; justify-content: space-between; gap: 24px !important; }
   .cs-pn .pn { flex: 1 1 0; min-width: 0; }
   .pn-label { font-size: 14px; line-height: 16px; }
-  .pn-t { font-size: 20px; line-height: 28px; }
+  .pn-t { font-size: 24px; line-height: 32px; }
   .cs-h1 { font-size: 48px; line-height: 56px; text-align: center; margin-top: 48px; }
   .center { text-align: center; }
   .cs-media { aspect-ratio: 16 / 10; }
-  .cs-stat { font-size: 96px; line-height: 96px; }
-  .cs-stat-word { font-size: 56px; line-height: 64px; }
+  .cs-stat { font-size: 48px; line-height: 56px; }
   .cs-next { font-size: 40px; line-height: 48px; text-align: center; }
   .cs-head { display: none; }
   .case .contact { padding-top: 56px; }
