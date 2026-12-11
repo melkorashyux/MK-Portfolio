@@ -63,7 +63,7 @@
   .cs-quote figcaption { margin-top: calc(24 * var(--p)); }
   .cs-list { gap: calc(24 * var(--p)); }
   .cs-list.cs-tight { gap: 0; }
-  .cs-tight li { line-height: calc(28 * var(--p)); padding-block: calc(4 * var(--p)); }
+  .cs-tight li { line-height: calc(28 * var(--p)); padding-block: calc(6 * var(--p)); }
   .cs-why { margin-top: calc(16 * var(--p)); }
   .cs-list.cs-minds { display: grid; grid-template-columns: subgrid; column-gap: calc(32 * var(--p)); row-gap: 0; align-content: start; }   /* start: rows keep their own height instead of stretching to fill the area */
   .cs-minds li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; column-gap: calc(32 * var(--p)); }
@@ -95,7 +95,7 @@
   .cs-grid .gap-top { margin-top: 24px; }
   .cs-kicker, .cs-label, .cs-next-label { font-size: 14px; line-height: 16px; }
   .cs-value { font-size: 16px; line-height: 20px; margin-bottom: 8px; }
-  .cs-p, .cs-row-t, .cs-row-d, .cs-list li, .cs-why { font-size: 16px; line-height: 20px; }
+  .cs-p, .cs-row-t, .cs-row-d, .cs-list li, .cs-why { font-size: 16px; line-height: 24px; }
   .cs-row-d { margin-bottom: 8px; }
   .cs-tldr { font-size: 18px; line-height: 24px; }
   .cs-goal, .cs-dt { font-size: 24px; line-height: 32px; }

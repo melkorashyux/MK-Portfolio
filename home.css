@@ -123,8 +123,8 @@ a.cover:hover img { transform: scale(1.02); }
   /* About and Experience share one text style: 20px Regular, ink; years stay as the 14px grey label */
   .about-text { grid-area: 24 / 7 / span 3 / span 6; font-size: calc(20 * var(--p)); line-height: calc(28 * var(--p)); }
   .xp { grid-area: 24 / 1 / span 4 / span 6; }
-  /* list rows are Body (20/28) with 4px above and below: 36px rows */
-  .xp li { font-size: calc(20 * var(--p)); line-height: calc(28 * var(--p)); padding-block: calc(4 * var(--p)); }
+  /* list rows are Body (20/28) with 6px above and below: 40px rows */
+  .xp li { font-size: calc(20 * var(--p)); line-height: calc(28 * var(--p)); padding-block: calc(6 * var(--p)); }
   /* years take columns 1-2 plus the gutter, so every entry starts on column 3's left edge (208px) */
   .xp .year { flex-basis: calc(208 * var(--p)); font-size: calc(20 * var(--p)); }
 
@@ -162,8 +162,8 @@ a.cover:hover img { transform: scale(1.02); }
 
   .about, .experience { display: flex; flex-direction: column; gap: 16px; padding-top: 80px; }
   .about { padding-top: 56px; }
-  .about-text { font-size: 16px; line-height: 20px; }
-  .xp li { font-size: 16px; line-height: 20px; padding-block: 8px; }
+  .about-text { font-size: 16px; line-height: 24px; }
+  .xp li { font-size: 16px; line-height: 24px; padding-block: 8px; }
   .xp .year { flex-basis: 96px; font-size: 16px; }
 
   .contact { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; padding-top: 104px; }
