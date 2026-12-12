@@ -259,7 +259,7 @@ a.cover:hover img { transform: scale(1.02); }
 .theme-toggle.theme-float:hover { color: var(--ink); background: color-mix(in srgb, var(--paper) 92%, var(--ink)); }
 @media (prefers-reduced-motion: reduce) { .theme-toggle.theme-float { transition: none; translate: 0 0; } }
 
-/* ---------- buttons: a subtle top-to-bottom gradient ----------
+/* ---------- buttons (gradients are on hold: flat for now; the --btn / --chip colours are kept for later) ----------
    Main button (Say Hello): white to very light grey in dark mode; in light mode the button is ink,
    so the same idea runs from a slightly lighter ink at the top to ink at the bottom.
    Secondary buttons (nav links, "View the repo"): a quiet chip, white to very light grey in light mode,
@@ -272,16 +272,14 @@ a.cover:hover img { transform: scale(1.02); }
   --btn-top: #FFFFFF; --btn-bottom: #CBC6BE;
   --chip-top: #3A3734; --chip-bottom: #1B1A19; --chip-edge: rgba(242, 239, 234, 0.10);
 }
-.cta { background: linear-gradient(180deg, var(--btn-top), var(--btn-bottom)); }
-.cta:hover { background: linear-gradient(180deg, color-mix(in srgb, var(--btn-top) 88%, var(--paper)), var(--btn-bottom)); }
 
 .h-nav a, .chip {
   display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
   border-radius: 999px; color: var(--ink); font-weight: 500;
-  background: linear-gradient(180deg, var(--chip-top), var(--chip-bottom));
+  background: var(--cover);
   box-shadow: inset 0 0 0 1px var(--chip-edge);
 }
-.h-nav a:hover, .chip:hover { text-decoration: none; background: linear-gradient(180deg, var(--chip-top), color-mix(in srgb, var(--chip-bottom) 85%, var(--ink))); }
+.h-nav a:hover, .chip:hover { text-decoration: none; background: color-mix(in srgb, var(--cover) 85%, var(--ink)); }
 .h-nav a:focus-visible, .chip:focus-visible { outline-offset: 2px; }
 
 /* the repo link: the secondary button at Small size, 48px tall */
