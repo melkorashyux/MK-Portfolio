@@ -128,3 +128,20 @@
   .cs-label + .cs-dt, .cs-label + .cs-value { margin-top: calc(8 * var(--p)); }
   .cs-dt + .cs-p { margin-top: calc(24 * var(--p)); }
 }
+
+/* ---------- bullets for item lists ----------
+   Hanging bullets: the dot sits in the gutter to the left, so the words keep the same left edge as the
+   rest of the page. The Six Minds list is a definition list (name + question), so it has no bullets. */
+.cs-tight:not(.cs-minds) li { position: relative; }
+.cs-tight:not(.cs-minds) li::before {
+  content: ""; position: absolute; left: -16px; top: 9.5px;   /* phone: centred on the first 24px line */
+  width: 5px; height: 5px; border-radius: 50%; background: var(--muted);
+}
+@media (max-width: 899.98px) {
+  .cs-list.cs-tight:not(.cs-minds) { gap: 8px; }   /* a little air between wrapped items */
+  .cs-tight:not(.cs-minds) li::before { left: -13px; }
+}
+@media (min-width: 900px) {
+  /* desktop rows: 6px padding + 28px line, so the first line's centre is 20px down */
+  .cs-tight:not(.cs-minds) li::before { left: calc(-20 * var(--p)); top: calc(17.5 * var(--p)); width: calc(5 * var(--p)); height: calc(5 * var(--p)); }
+}

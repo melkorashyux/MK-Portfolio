@@ -258,3 +258,50 @@ a.cover:hover img { transform: scale(1.02); }
 .theme-toggle.theme-float.on { opacity: 1; translate: 0 0; pointer-events: auto; }
 .theme-toggle.theme-float:hover { color: var(--ink); background: color-mix(in srgb, var(--paper) 92%, var(--ink)); }
 @media (prefers-reduced-motion: reduce) { .theme-toggle.theme-float { transition: none; translate: 0 0; } }
+
+/* ---------- buttons: a subtle top-to-bottom gradient ----------
+   Main button (Say Hello): white to very light grey in dark mode; in light mode the button is ink,
+   so the same idea runs from a slightly lighter ink at the top to ink at the bottom.
+   Secondary buttons (nav links, "View the repo"): a quiet chip, white to very light grey in light mode,
+   a slightly lifted charcoal in dark mode, with a hairline edge so it holds on the page. */
+:root {
+  --btn-top: #2E3138; --btn-bottom: #0B0D10;
+  --chip-top: #FFFFFF; --chip-bottom: #E8EAED; --chip-edge: rgba(11, 13, 16, 0.08);
+}
+:root[data-theme="dark"] {
+  --btn-top: #FFFFFF; --btn-bottom: #E2DED8;
+  --chip-top: #2B2927; --chip-bottom: #1F1D1C; --chip-edge: rgba(242, 239, 234, 0.08);
+}
+.cta { background: linear-gradient(180deg, var(--btn-top), var(--btn-bottom)); }
+.cta:hover { background: linear-gradient(180deg, color-mix(in srgb, var(--btn-top) 88%, var(--paper)), var(--btn-bottom)); }
+
+.h-nav a, .chip {
+  display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+  border-radius: 999px; color: var(--ink); font-weight: 500;
+  background: linear-gradient(180deg, var(--chip-top), var(--chip-bottom));
+  box-shadow: inset 0 0 0 1px var(--chip-edge);
+}
+.h-nav a:hover, .chip:hover { text-decoration: none; background: linear-gradient(180deg, var(--chip-top), color-mix(in srgb, var(--chip-bottom) 85%, var(--ink))); }
+.h-nav a:focus-visible, .chip:focus-visible { outline-offset: 2px; }
+
+/* the repo link: the secondary button at Small size, 48px tall */
+.chip { height: 48px; padding-inline: 20px; font-size: 18px; line-height: 24px; }
+
+@media (min-width: 900px) {
+  /* header as one row across the 12 columns: logo left; theme toggle, then the nav chips, at the right.
+     The chips are one group 8px apart, and Contact ends on the page's right margin. */
+  header.top { display: flex; align-items: center; grid-area: 1 / 1 / span 1 / span 12; }
+  header.top .theme-toggle { grid-area: auto; order: 1; margin-left: auto; margin-right: calc(16 * var(--p)); }
+  .h-nav { display: flex; align-items: center; gap: calc(8 * var(--p)); order: 2; }
+  .h-nav a { height: calc(40 * var(--p)); padding-inline: calc(16 * var(--p)); grid-area: auto !important; }
+}
+
+/* ---------- touch targets on phones: 44px minimum ---------- */
+@media (max-width: 899.98px) {
+  .h-nav { gap: 6px; }
+  .h-nav a { height: 44px; padding-inline: 14px; }
+  .theme-toggle { width: 44px; height: 44px; padding: 12px; margin-left: 2px; margin-right: -6px; }
+  /* footer links keep their look, but each one is a 44px tall target; rows sit 24px apart so targets don't overlap */
+  .links { row-gap: 24px; }
+  .links a { padding-block: 12px; margin-block: -12px; }
+}
