@@ -275,31 +275,28 @@ a.cover:hover img { transform: scale(1.02); }
 .cta { background: linear-gradient(180deg, var(--btn-top), var(--btn-bottom)); }
 .cta:hover { background: linear-gradient(180deg, color-mix(in srgb, var(--btn-top) 88%, var(--paper)), var(--btn-bottom)); }
 
-.h-nav a, .chip {
+.chip {
   display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
   border-radius: 999px; color: var(--ink); font-weight: 500;
   background: linear-gradient(180deg, var(--chip-top), var(--chip-bottom));
   box-shadow: inset 0 0 0 1px var(--chip-edge);
 }
-.h-nav a:hover, .chip:hover { text-decoration: none; background: linear-gradient(180deg, var(--chip-top), color-mix(in srgb, var(--chip-bottom) 85%, var(--ink))); }
-.h-nav a:focus-visible, .chip:focus-visible { outline-offset: 2px; }
+.chip:hover { text-decoration: none; background: linear-gradient(180deg, var(--chip-top), color-mix(in srgb, var(--chip-bottom) 85%, var(--ink))); }
+.chip:focus-visible { outline-offset: 2px; }
 
 /* the repo link: the secondary button at Small size, 48px tall */
 .chip { height: 48px; padding-inline: 20px; font-size: 18px; line-height: 24px; }
 
 @media (min-width: 900px) {
-  /* header as one row across the 12 columns: logo left; theme toggle, then the nav chips, at the right.
-     The chips are one group 8px apart, and Contact ends on the page's right margin. */
-  header.top { display: flex; align-items: center; grid-area: 1 / 1 / span 1 / span 12; }
-  header.top .theme-toggle { grid-area: auto; order: 1; margin-left: auto; margin-right: calc(16 * var(--p)); }
-  .h-nav { display: flex; align-items: center; gap: calc(8 * var(--p)); order: 2; }
-  .h-nav a { height: calc(40 * var(--p)); padding-inline: calc(16 * var(--p)); grid-area: auto !important; }
+  /* nav links stay plain text; padding with an equal negative margin makes each one a 40px tall click area
+     without moving the words */
+  .h-nav a { padding: calc(12 * var(--p)) calc(16 * var(--p)); margin: calc(-12 * var(--p)) calc(-16 * var(--p)); }
 }
 
 /* ---------- touch targets on phones: 44px minimum ---------- */
 @media (max-width: 899.98px) {
-  .h-nav { gap: 6px; }
-  .h-nav a { height: 44px; padding-inline: 14px; }
+  /* nav links stay plain text, each with a 44px tall tap area (padding + equal negative margin) */
+  .h-nav a { display: inline-flex; align-items: center; height: 44px; padding-inline: 10px; margin-block: -14px; margin-inline: -10px; }
   .theme-toggle { width: 44px; height: 44px; padding: 12px; margin-left: 2px; margin-right: -6px; }
   /* footer links keep their look, but each one is a 44px tall target; rows sit 24px apart so targets don't overlap */
   .links { row-gap: 24px; }
