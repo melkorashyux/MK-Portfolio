@@ -62,8 +62,9 @@ a.cover:hover img { transform: scale(1.02); }
 .about-text { font-weight: 400; }
 .xp li { font-weight: 400; }
 .xp { list-style: none; }
-.xp li { display: flex; }
-.xp .year { flex-shrink: 0; font-weight: 400; color: var(--muted); }
+/* role on the left, year right-aligned at the column's right edge */
+.xp li { display: flex; justify-content: space-between; }
+.xp .year { flex-shrink: 0; font-weight: 400; color: var(--muted); text-align: right; }
 .links { display: flex; font-weight: 400; color: var(--muted); }
 .links a:hover { color: var(--ink); }
 .loc { color: var(--muted); font-weight: 500; }
@@ -259,19 +260,21 @@ a.cover:hover img { transform: scale(1.02); }
 .theme-toggle.theme-float:hover { color: var(--ink); background: color-mix(in srgb, var(--paper) 92%, var(--ink)); }
 @media (prefers-reduced-motion: reduce) { .theme-toggle.theme-float { transition: none; translate: 0 0; } }
 
-/* ---------- buttons (gradients are on hold: flat for now; the --btn / --chip colours are kept for later) ----------
+/* ---------- buttons (main button gradient is on; the --chip gradient colours are still kept for later) ----------
    Main button (Say Hello): white to very light grey in dark mode; in light mode the button is ink,
-   so the same idea runs from a slightly lighter ink at the top to ink at the bottom.
+   so the same idea runs from a lighter grey at the top to ink at the bottom, blended in oklab.
    Secondary buttons (nav links, "View the repo"): a quiet chip, white to very light grey in light mode,
    a slightly lifted charcoal in dark mode, with a hairline edge so it holds on the page. */
 :root {
-  --btn-top: #4B4F58; --btn-bottom: #0B0D10;
+  --btn-top: #565656; --btn-bottom: #0B0D10;
   --chip-top: #FFFFFF; --chip-bottom: #D9DCE1; --chip-edge: rgba(11, 13, 16, 0.10);
 }
 :root[data-theme="dark"] {
   --btn-top: #FFFFFF; --btn-bottom: #CBC6BE;
   --chip-top: #3A3734; --chip-bottom: #1B1A19; --chip-edge: rgba(242, 239, 234, 0.10);
 }
+.cta { background: linear-gradient(in oklab 180deg, var(--btn-top), var(--btn-bottom)); }
+.cta:hover { background: linear-gradient(in oklab 180deg, color-mix(in srgb, var(--btn-top) 88%, var(--paper)), var(--btn-bottom)); }
 
 .chip {
   display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
