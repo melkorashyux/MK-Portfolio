@@ -121,8 +121,8 @@ a.cover:hover img { transform: scale(1.02); }
 
   .exp-title { grid-area: 23 / 1 / span 1 / span 6; }
   .about-title { grid-area: 23 / 7 / span 1 / span 6; }
-  /* About and Experience share one text style: 20px Regular, ink; years stay as the 14px grey label */
-  .about-text { grid-area: 24 / 7 / span 3 / span 6; font-size: calc(20 * var(--p)); line-height: calc(28 * var(--p)); }
+  /* About and Experience share 20px Regular, ink: About is a paragraph on a 32px line, Experience rows stay on 28 */
+  .about-text { grid-area: 24 / 7 / span 3 / span 6; font-size: calc(20 * var(--p)); line-height: calc(32 * var(--p)); }
   .xp { grid-area: 24 / 1 / span 4 / span 6; }
   /* list rows are Body (20/28) with 6px above and below: 40px rows */
   .xp li { font-size: calc(20 * var(--p)); line-height: calc(28 * var(--p)); padding-block: calc(6 * var(--p)); }

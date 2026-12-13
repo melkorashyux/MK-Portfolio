@@ -57,7 +57,9 @@
 
   .cs-kicker, .cs-label, .cs-next-label { font-size: calc(14 * var(--p)); line-height: calc(16 * var(--p)); }
   .cs-value { font-size: calc(18 * var(--p)); line-height: calc(24 * var(--p)); }
-  .cs-p, .cs-row-t, .cs-row-d, .cs-list li, .cs-why { font-size: calc(20 * var(--p)); line-height: calc(28 * var(--p)); }
+  /* running paragraphs 20/32; single-line list rows stay 20/28 so they keep the 40px row rhythm */
+  .cs-p, .cs-why { font-size: calc(20 * var(--p)); line-height: calc(32 * var(--p)); }
+  .cs-row-t, .cs-row-d, .cs-list li { font-size: calc(20 * var(--p)); line-height: calc(28 * var(--p)); }
   .cs-tldr { font-size: calc(24 * var(--p)); line-height: calc(32 * var(--p)); }
   .cs-goal, .cs-dt { font-size: calc(32 * var(--p)); line-height: calc(40 * var(--p)); }
   .cs-quote figcaption { margin-top: calc(24 * var(--p)); }
