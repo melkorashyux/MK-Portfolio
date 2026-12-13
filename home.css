@@ -3,6 +3,29 @@
    rows 72px + 32px gutter (104px step), 8px baseline. Switzer only.
    Desktop sizes are written in --p units (1px at 1440 wide) so the whole grid scales down evenly on smaller screens. */
 
+/* Switzer, self-hosted (Fontshare, ITF Free Font License in assets/fonts) */
+@font-face {
+  font-family: "Switzer";
+  src: url("assets/fonts/Switzer-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Switzer";
+  src: url("assets/fonts/Switzer-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Switzer";
+  src: url("assets/fonts/Switzer-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --paper: #F3F4F6;   /* cool mist */
   --ink: #0B0D10;
