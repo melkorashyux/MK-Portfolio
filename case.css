@@ -3,16 +3,16 @@
    Each section is its own grid; rows inside a section are counted from 1. */
 
 .cs-kicker { font-weight: 500; color: var(--muted); }
-.cs-h1 { font-weight: 600; letter-spacing: -0.04em; }
+.cs-h1 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.04em; }
 .cs-tldr { font-weight: 400; letter-spacing: -0.02em; }
 .cs-label { font-weight: 500; color: var(--muted); }
 .cs-value { font-weight: 400; color: var(--ink); }
 .cs-p { font-weight: 400; color: var(--ink); }
 .cs-p.grey, .cs-row-d { color: var(--muted); }
-.cs-goal { font-weight: 600; letter-spacing: -0.03em; }
-.cs-row-t, .cs-dt, .cs-stat, .cs-next { font-weight: 600; }
+.cs-goal { font-weight: 500; letter-spacing: -0.03em; }
+.cs-row-t, .cs-stat, .cs-next { font-weight: 600; }
 .cs-row-t { letter-spacing: 0; }
-.cs-dt { letter-spacing: -0.03em; }
+.cs-dt { font-weight: 500; letter-spacing: -0.03em; }
 .cs-why b { font-weight: 600; }
 .cs-media { background: var(--cover); overflow: hidden; }
 .cs-media img, .cs-media video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0% 0%; }
@@ -39,7 +39,7 @@
 .pn:hover { text-decoration: none; }
 .pn.r { align-items: flex-end; text-align: right; }
 .pn-label { font-weight: 500; color: var(--muted); }
-.pn-t { font-weight: 600; letter-spacing: -0.03em; color: var(--ink); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: text-decoration-color .2s ease; }
+.pn-t { font-weight: 500; letter-spacing: -0.03em; color: var(--ink); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: text-decoration-color .2s ease; }
 .pn:hover .pn-t, .pn:focus-visible .pn-t { text-decoration-color: currentColor; }
 
 /* ---------- desktop ---------- */
@@ -79,7 +79,7 @@
   .cs-h1 { font-size: calc(120 * var(--p)); line-height: calc(72 * var(--p)); top: calc(-8 * var(--p)); text-align: center; white-space: nowrap; }
   .center { text-align: center; }
   /* a stat uses the page title style: 120/72 on one module row, baseline on the module's bottom edge */
-  .cs-stat { font-size: calc(120 * var(--p)); line-height: calc(72 * var(--p)); top: calc(-8 * var(--p)); white-space: nowrap; }
+  .cs-stat { font-size: calc(96 * var(--p)); line-height: calc(72 * var(--p)); top: calc(-8 * var(--p)); white-space: nowrap; }
   .cs-next { font-size: calc(88 * var(--p)); line-height: calc(72 * var(--p)); top: calc(4 * var(--p)); text-align: center; white-space: nowrap; }
 
   /* the shared footer from home.css, placed inside this page's last section */
@@ -110,7 +110,7 @@
   .cs-pn .pn { flex: 1 1 0; min-width: 0; }
   .pn-label { font-size: 14px; line-height: 16px; }
   .pn-t { font-size: 24px; line-height: 32px; }
-  .cs-h1 { font-size: 48px; line-height: 56px; text-align: center; margin-top: 48px; }
+  .cs-h1 { font-size: min(64px, 16vw); line-height: 1; text-align: center; margin-top: 48px; }
   .center { text-align: center; }
   .cs-media { aspect-ratio: 16 / 10; }
   .cs-stat { font-size: 48px; line-height: 56px; }
