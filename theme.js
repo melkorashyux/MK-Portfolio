@@ -12,20 +12,66 @@
       b.setAttribute('aria-pressed', String(t === 'dark'));
     });
   }
-  /* a floating copy of the toggle that fades in once the header's toggle scrolls out of view */
-  var head = document.querySelector('header.top .theme-toggle');
-  if (head && 'IntersectionObserver' in window) {
-    var fl = head.cloneNode(true);
-    fl.innerHTML = fl.innerHTML.replace(/tt-moon/g, 'tt-moon-f');
-    fl.classList.add('theme-float');
-    fl.tabIndex = -1; fl.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(fl);
-    new IntersectionObserver(function (es) {
-      var show = !es[0].isIntersecting;
-      fl.classList.toggle('on', show);
-      fl.tabIndex = show ? 0 : -1;
-      if (show) fl.removeAttribute('aria-hidden'); else fl.setAttribute('aria-hidden', 'true');
-    }).observe(head);
+  /* floating nav: a copy of the header (logo, section links, theme toggle) in a pill at the bottom center,
+     shown once the header scrolls out of view; the link for the section on screen is marked */
+  var header = document.querySelector('header.top');
+  if (header && 'IntersectionObserver' in window) {
+    var pill = document.createElement('div');
+    pill.className = 'float-nav';
+    var logo = header.querySelector('.h-logo'), nav = header.querySelector('.h-nav'), tog = header.querySelector('.theme-toggle');
+    if (logo) { var l = logo.cloneNode(true); l.className = 'fn-logo'; pill.appendChild(l); }
+    var links = [];
+    // a case study lists its own sections (its section headings, then Contact); the home page copies the header links
+    var heads = [].slice.call(document.querySelectorAll('.case h2.section-title[id]'));
+    if (heads.length) {
+      var cn = document.createElement('nav'); cn.className = 'fn-links'; cn.setAttribute('aria-label', 'Sections of this case study');
+      heads.concat([document.getElementById('contact')]).forEach(function (h) {
+        if (!h) return;
+        var a = document.createElement('a'); a.href = '#' + h.id;
+        a.textContent = h.id === 'contact' ? 'Contact' : (h.getAttribute('data-nav') || h.textContent.trim());
+        cn.appendChild(a);
+      });
+      links = [].slice.call(cn.querySelectorAll('a')); pill.appendChild(cn);
+    } else if (nav) {
+      var nv = nav.cloneNode(true); nv.className = 'fn-links'; nv.setAttribute('aria-label', 'Sections');
+      links = [].slice.call(nv.querySelectorAll('a')); pill.appendChild(nv);
+    }
+    if (tog) { var t = tog.cloneNode(true); t.innerHTML = t.innerHTML.replace(/tt-moon/g, 'tt-moon-f'); pill.appendChild(t); }
+    document.body.appendChild(pill);
+    // fade the right edge of the links only when they overflow the pill (phones, long case studies)
+    var fl = pill.querySelector('.fn-links');
+    var fit = function () { if (fl) fl.classList.toggle('scrolls', fl.scrollWidth > fl.clientWidth + 1); };
+    window.addEventListener('resize', fit);
+    var focusables = [].slice.call(pill.querySelectorAll('a, button'));
+    var setShown = function (show) {
+      pill.classList.toggle('on', show);
+      if (show) pill.removeAttribute('aria-hidden'); else pill.setAttribute('aria-hidden', 'true');
+      focusables.forEach(function (el) { el.tabIndex = show ? 0 : -1; });
+    };
+    setShown(false);
+    fit();
+    // watch the logo, not the header: on desktop the header has no box of its own (its parts sit on the page grid)
+    var watch = header.querySelector('.h-logo') || header;
+    new IntersectionObserver(function (es) { setShown(!es[0].isIntersecting); }).observe(watch);
+
+    // mark the section you're reading: the last one whose heading has passed 40% of the screen
+    var targets = links.map(function (a) {
+      var h = a.getAttribute('href') || '', i = h.indexOf('#');
+      var samePage = i === 0 || h.slice(0, i) === '' || location.pathname.split('/').pop() === h.slice(0, i) || (h.slice(0, i) === 'index.html' && /\/$|index\.html$/.test(location.pathname));
+      return samePage && i > -1 ? document.getElementById(h.slice(i + 1)) : null;
+    });
+    var queued = false;
+    var mark = function () {
+      queued = false;
+      var on = -1, line = window.innerHeight * 0.4;
+      targets.forEach(function (el, i) { if (el && el.getBoundingClientRect().top < line) on = i; });
+      // the last section can't scroll up to the line, so at the bottom of the page it's the one you're reading
+      var end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (end) for (var k = targets.length - 1; k >= 0; k--) if (targets[k]) { on = k; break; }
+      links.forEach(function (a, i) { a.classList.toggle('is-on', i === on); });
+    };
+    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+    mark();
   }
   apply(current());
   document.querySelectorAll('.theme-toggle').forEach(function (btn) {
@@ -72,3 +118,27 @@
     }
   });
 })();
+
+/* Footer clock: Mostafa's local time in Cairo (daylight saving included), 12-hour, e.g. "6:30 PM · Egypt GMT+2".
+   Without JavaScript the footer just says "Egypt GMT+2". Updates every 30 seconds. */
+(function () {
+  var els = document.querySelectorAll('.clock');
+  if (!els.length) return;
+  try {
+    var f = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit', hour12: true, timeZoneName: 'shortOffset' });
+    var tick = function () {
+      var parts = f.formatToParts(new Date()), get = function (t) {
+        for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return parts[i].value;
+        return '';
+      };
+      var text = get('hour') + ':' + get('minute') + ' ' + get('dayPeriod').toUpperCase() + ' · Egypt ' + get('timeZoneName');
+      els.forEach(function (el) { el.textContent = text; });
+    };
+    tick(); setInterval(tick, 30000);
+  } catch (e) {}
+})();
+
+/* local preview only: the design grid overlay (press G) */
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  var dg = document.createElement('script'); dg.src = 'dev-grid.js?v=1'; dg.defer = true; document.head.appendChild(dg);
+}

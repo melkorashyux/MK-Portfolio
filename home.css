@@ -83,10 +83,22 @@ a.cover:hover img { transform: scale(1.02); }
 /* role on the left, year right-aligned at the column's right edge */
 .xp li { display: flex; justify-content: space-between; }
 .xp .year { flex-shrink: 0; font-weight: 400; color: var(--muted); text-align: right; }
+:root { --hair: color-mix(in srgb, var(--ink) 12%, transparent); }
+/* company names in About, and the footer links: no underline, the name keeps the text colour and a small
+   muted arrow follows it; on hover the arrow darkens and nudges up-right. The arrow is decoration only (silent to screen readers). */
+a.co { color: inherit; text-decoration: none; white-space: nowrap; }
+.links a { white-space: nowrap; }
+a.co::after, .links a::after {
+  content: "\2197" / ""; display: inline-block; margin-left: 0.12em; font-size: 0.8em; line-height: 1;
+  color: var(--muted); transition: color .2s ease, transform .2s ease;
+}
+a.co:hover, .links a:hover { text-decoration: none; }
+a.co:hover::after, a.co:focus-visible::after, .links a:hover::after, .links a:focus-visible::after { color: currentColor; transform: translate(0.08em, -0.08em); }
+@media (prefers-reduced-motion: reduce) { a.co::after, .links a::after { transition: none; } a.co:hover::after, .links a:hover::after { transform: none; } }
 .links { display: flex; font-weight: 400; color: var(--muted); }
 .links a:hover { color: var(--ink); }
 .loc { color: var(--muted); font-weight: 500; }
-.loc-time { font-variant-numeric: tabular-nums; }
+.clock { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .h-nav { display: flex; font-weight: 500; }
 .main { display: contents; }
 
@@ -113,44 +125,84 @@ a.cover:hover img { transform: scale(1.02); }
 
   .small, .loc, .h-nav a, .card-kicker { font-size: calc(14 * var(--p)); line-height: calc(16 * var(--p)); }
 
-  /* header: logo in column 1, each nav link centered in its own column (10, 11, 12) */
+  /* header: logo in column 1, theme toggle in column 8, each nav link centered in its own column (9-12) */
   .h-logo { grid-area: 1 / 1 / span 1 / span 1; align-self: center; width: calc(52 * var(--p)); }
   .h-nav a { align-self: center; justify-self: center; white-space: nowrap; }
-  .h-nav a:nth-child(1) { grid-area: 1 / 10; } .h-nav a:nth-child(2) { grid-area: 1 / 11; } .h-nav a:nth-child(3) { grid-area: 1 / 12; }
+  .h-nav a:nth-child(1) { grid-area: 1 / 9; } .h-nav a:nth-child(2) { grid-area: 1 / 10; } .h-nav a:nth-child(3) { grid-area: 1 / 11; } .h-nav a:nth-child(4) { grid-area: 1 / 12; }
 
-  /* centered hero. Name 120/72: Switzer's baseline lands 80px into the line, shift -8 onto the module's bottom edge.
-     Row 4 holds the title (32/40) and, 8px below it, the description (24/32, Regular). Button on row 6, location on row 7. */
-  .name { grid-area: 3 / 1 / span 1 / span 12; font-size: calc(120 * var(--p)); line-height: calc(72 * var(--p)); top: calc(-8 * var(--p)); text-align: center; white-space: nowrap; }
-  .sub { grid-area: 4 / 1 / span 1 / span 12; align-self: start; font-size: calc(32 * var(--p)); line-height: calc(40 * var(--p)); top: calc(4 * var(--p)); text-align: center; white-space: nowrap; }
-  .desc { grid-area: 4 / 1 / span 1 / span 12; align-self: start; font-size: calc(24 * var(--p)); line-height: calc(32 * var(--p)); top: calc(52 * var(--p)); font-weight: 400; text-align: center; white-space: nowrap; }
-  .cta { grid-area: 6 / 6 / span 1 / span 2; font-size: calc(24 * var(--p)); line-height: calc(32 * var(--p)); }
-  .loc { grid-area: 7 / 1 / span 1 / span 12; align-self: start; top: calc(4 * var(--p)); text-align: center; }
+  /* left-aligned hero. Name 120/72, shifted -8 onto the module's bottom edge.
+     Row 4 holds the title (32/40) with the description (24/32, Regular) right under it: 40 + 32 fills the 72 row.
+     Row 6 holds the button (72 tall, so it fills the row), with "Open to work" to its right, centered on it. */
+  .name { grid-area: 3 / 1 / span 1 / span 12; font-size: calc(120 * var(--p)); line-height: calc(72 * var(--p)); top: calc(-8 * var(--p)); white-space: nowrap; }
+  .sub { grid-area: 4 / 1 / span 1 / span 12; align-self: start; font-size: calc(32 * var(--p)); line-height: calc(40 * var(--p)); top: 0; white-space: nowrap; }
+  .desc { grid-area: 4 / 1 / span 1 / span 12; align-self: start; font-size: calc(24 * var(--p)); line-height: calc(32 * var(--p)); top: calc(40 * var(--p)); font-weight: 400; white-space: nowrap; }
+  .cta { grid-area: 6 / 1 / span 1 / span 2; top: 0; font-size: calc(24 * var(--p)); line-height: calc(32 * var(--p)); }
+  .loc { grid-area: 6 / 3 / span 1 / span 4; top: 0; left: calc(8 * var(--p)); display: flex; align-items: center; }
 
   /* section titles: 48/48 Medium, shifted 7 so the baseline sits on the module's bottom edge */
   .section-title { font-size: calc(64 * var(--p)); line-height: calc(64 * var(--p)); align-self: end; top: calc(7 * var(--p)); }
-  .work-title { grid-area: 9 / 1 / span 1 / span 12; }
 
   .card-title { font-size: calc(32 * var(--p)); line-height: calc(40 * var(--p)); }
   .card-desc { font-size: calc(18 * var(--p)); line-height: calc(24 * var(--p)); }
-  .c1 .cover { grid-area: 10 / 1 / span 4 / span 6; }  .c1 .card-meta { grid-area: 14 / 1 / span 2 / span 6; }
-  .c2 .cover { grid-area: 10 / 7 / span 4 / span 6; }  .c2 .card-meta { grid-area: 14 / 7 / span 2 / span 6; }
-  .c3 .cover { grid-area: 16 / 1 / span 4 / span 6; }  .c3 .card-meta { grid-area: 20 / 1 / span 2 / span 6; }
-  .c4 .cover { grid-area: 16 / 7 / span 4 / span 6; }  .c4 .card-meta { grid-area: 20 / 7 / span 2 / span 6; }
+  /* Selected work as a stack: one row of the grid holds every project as a full-screen card.
+     Each card sticks near the top while the next one slides up over it; stack.js shrinks and dims the covered card. */
+  .home { grid-template-rows: repeat(8, calc(72 * var(--p))) auto; }
+  .stack {
+    grid-area: 9 / 1 / span 1 / span 12; display: block; position: relative;
+    --stack-top: 24px; --head: calc(64 * var(--p)); --card-top: calc(var(--stack-top) + var(--head) + 24px);
+    --card-bottom: 88px;   /* room for the floating nav under the cards */
+  }
+  /* "Selected work" pins at the top while the cards stack under it, and leaves with them (stack.js) */
+  .stack .work-title {
+    position: sticky; top: var(--stack-top); z-index: 3;
+    height: var(--head); margin: calc(15 * var(--p)) 0 calc(25 * var(--p));
+  }
+  .stack .card {
+    display: block; position: sticky; top: calc(var(--card-top) + var(--i, 0) * 12px);
+    height: min(calc(100svh - var(--card-top) - var(--card-bottom)), calc(800 * var(--p)));
+    background: var(--cover);
+    transform-origin: 0 0;
+  }
+  /* the scroll gap sits above each card (not below), so a card's margin never cuts its sticky time short */
+  .stack .card + .card { margin-top: 33svh; }
+  /* scroll room after the last card: the deck spreads into a row of all four projects, holds, then lets go */
+  .stack-tail { height: 100svh; }
+  .stack .card-meta > *, .card-go { opacity: var(--meta, 1); }   /* children, because .c1 .card-meta has an entrance animation that holds its own opacity */
+  /* in the spread the cards land on the Penpot grid (2 x 2, 6 columns each); this is the card meta under each cover */
+  .card-cap {
+    position: absolute; top: 100%; left: 0; width: calc(592 * var(--p)); padding-top: calc(32 * var(--p));
+    transform: scale(var(--inv, 1)); transform-origin: 0 0; opacity: var(--cap, 0);
+    display: flex; flex-direction: column; gap: calc(8 * var(--p)); pointer-events: none;
+  }
+  .card-cap.on { pointer-events: auto; }
+  .stack .card::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--dim, 0); pointer-events: none; }
+  .stack .cover { position: absolute; inset: 0; background: none; }
+  .stack .cover img.device { padding: calc(48 * var(--p)) calc(64 * var(--p)) calc(152 * var(--p)); }
+  .stack .card-meta { position: absolute; left: calc(40 * var(--p)); bottom: calc(40 * var(--p)); max-width: calc(600 * var(--p)); }
+  .card-go {
+    position: absolute; right: calc(40 * var(--p)); bottom: calc(40 * var(--p));
+    font-size: calc(18 * var(--p)); line-height: calc(24 * var(--p)); font-weight: 500; color: var(--ink);
+  }
+  .card:hover .card-go { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 
-  .exp-title { grid-area: 23 / 1 / span 1 / span 6; }
-  .about-title { grid-area: 23 / 7 / span 1 / span 6; }
-  /* About and Experience share 20px Regular, ink: About is a paragraph on a 32px line, Experience rows stay on 28 */
-  .about-text { grid-area: 24 / 7 / span 3 / span 6; font-size: calc(20 * var(--p)); line-height: calc(32 * var(--p)); }
-  .xp { grid-area: 24 / 1 / span 4 / span 6; }
-  /* list rows are Body (20/28) with 6px above and below: 40px rows */
-  .xp li { font-size: calc(20 * var(--p)); line-height: calc(28 * var(--p)); padding-block: calc(6 * var(--p)); }
-  /* years take columns 1-2 plus the gutter, so every entry starts on column 3's left edge (208px) */
-  .xp .year { flex-basis: calc(208 * var(--p)); font-size: calc(20 * var(--p)); }
+  /* Experience and About: title on the left (columns 1-4), content on the right (columns 5-12), like Pentagram and
+     Locomotive. Experience is a list: the entry on the left, the year at the far right, a hairline between rows.
+     Each row is 52 tall (28 line + 12 above and below), so two rows fill one grid module (72 + 32). */
+  .exp-title { grid-area: 11 / 1 / span 1 / span 4; align-self: start; top: calc(-6 * var(--p)); }
+  .xp { grid-area: 11 / 5 / span 5 / span 8; align-self: start; border-bottom: 1px solid var(--hair); }
+  .xp li {
+    justify-content: space-between; border-top: 1px solid var(--hair);
+    font-size: calc(20 * var(--p)); line-height: calc(28 * var(--p)); padding-block: calc(12 * var(--p) - 0.5px);
+  }
+  .xp .year { flex-basis: auto; text-align: right; font-size: calc(20 * var(--p)); font-variant-numeric: tabular-nums; }
+  .about-title { grid-area: 17 / 1 / span 1 / span 4; align-self: start; top: calc(-6 * var(--p)); }
+  .about-text { grid-area: 17 / 5 / span 2 / span 8; font-size: calc(20 * var(--p)); line-height: calc(32 * var(--p)); top: calc(10 * var(--p)); }
 
-  /* centered footer: one 88px line on row 30 (baseline on the module's bottom edge), button and links centered below */
-  .ftitle { grid-area: 30 / 1 / span 1 / span 12; font-size: calc(96 * var(--p)); line-height: calc(72 * var(--p)); top: calc(-20 * var(--p)); text-align: center; white-space: nowrap; }
-  .fcta { grid-area: 31 / 6 / span 1 / span 2; top: 0; }
-  .links { grid-area: 32 / 1 / span 1 / span 12; align-self: center; justify-content: center; gap: calc(40 * var(--p)); font-size: calc(18 * var(--p)); line-height: calc(24 * var(--p)); }
+  /* left-aligned footer: title on row 21, lifted 20 for air above the button; button and links below */
+  .ftitle { grid-area: 21 / 1 / span 1 / span 12; font-size: calc(96 * var(--p)); line-height: calc(72 * var(--p)); top: calc(-20 * var(--p)); white-space: nowrap; }
+  .fcta { grid-area: 22 / 1 / span 1 / span 2; top: 0; }
+  .clock { grid-area: 23 / 9 / span 1 / span 4; justify-self: end; align-self: center; position: relative; font-size: calc(14 * var(--p)); line-height: calc(16 * var(--p)); }
+  .links { grid-area: 23 / 1 / span 1 / span 8; align-self: center; justify-content: flex-start; gap: calc(40 * var(--p)); font-size: calc(18 * var(--p)); line-height: calc(24 * var(--p)); }
 }
 
 /* ---------- phone and small tablet: one column on the 8px baseline ---------- */
@@ -162,19 +214,22 @@ a.cover:hover img { transform: scale(1.02); }
   header.top { display: flex; align-items: center; gap: 12px; }
   .h-logo { width: 40px; }
   .h-nav, .small, .loc, .card-kicker { font-size: 14px; line-height: 16px; }
-  .h-nav { margin-left: auto; gap: 20px; }
+  .h-nav { margin-left: auto; gap: 16px; }
+  .h-logo { flex-shrink: 0; }
 
-  .hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 72px; }
+  .hero { display: flex; flex-direction: column; align-items: flex-start; padding-top: 72px; }
   .name { font-size: min(64px, 16vw); line-height: 1; }   /* 64, shrinks a little below 400px wide so long words never overflow */
   .sub { font-size: 24px; line-height: 32px; margin-top: 16px; }
   .desc { font-size: 18px; line-height: 24px; margin-top: 8px; }
-  .hero-actions { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 32px; }
+  .hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 32px; }
   .cta { height: 56px; padding-inline: 28px; font-size: 18px; line-height: 24px; }
 
   .section-title { font-size: 42px; line-height: 48px; }
   .work { display: flex; flex-direction: column; gap: 40px; padding-top: 96px; }
   .work-title { margin-bottom: -16px; }
   .card { display: flex; flex-direction: column; gap: 16px; }
+  .stack { display: contents; }
+  .card-go, .stack-tail, .card-cap { display: none; }
   .card .cover { aspect-ratio: 592 / 384; }
   .card-title { font-size: 24px; line-height: 32px; }
   .card-desc { font-size: 16px; line-height: 20px; }
@@ -185,9 +240,10 @@ a.cover:hover img { transform: scale(1.02); }
   .xp li { font-size: 16px; line-height: 24px; padding-block: 8px; }
   .xp .year { flex-basis: 96px; font-size: 16px; }
 
-  .contact { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; padding-top: 104px; }
+  .contact { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-top: 104px; }
   .ftitle { font-size: 42px; line-height: 48px; margin-bottom: 24px; }   /* extra air above Say Hello (contact gap 24 + 24) */
-  .links { flex-wrap: wrap; justify-content: center; column-gap: 24px; row-gap: 8px; font-size: 16px; line-height: 20px; }
+  .clock { font-size: 14px; line-height: 16px; }
+  .links { flex-wrap: wrap; column-gap: 24px; row-gap: 8px; font-size: 16px; line-height: 20px; }
 }
 
 /* ---------- load motion: baseline rise ----------
@@ -198,7 +254,7 @@ a.cover:hover img { transform: scale(1.02); }
 @keyframes baseline-rise { from { opacity: 0.01; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .h-logo, .h-nav a, .name, .sub, .desc, .hero .cta, .loc, .work-title,
-  .c1 .cover, .c2 .cover, .c1 .card-meta, .c2 .card-meta {
+  .c1 .cover, .c1 .card-meta {
     animation: baseline-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
   .name { animation-delay: 90ms; }
@@ -207,8 +263,8 @@ a.cover:hover img { transform: scale(1.02); }
   .hero .cta { animation-delay: 360ms; }
   .loc { animation-delay: 450ms; }
   .work-title { animation-delay: 540ms; }
-  .c1 .cover, .c2 .cover { animation-delay: 630ms; }
-  .c1 .card-meta, .c2 .card-meta { animation-delay: 720ms; }
+  .c1 .cover { animation-delay: 630ms; }
+  .c1 .card-meta { animation-delay: 720ms; }
 }
 
 /* ---------- scroll motion: the same baseline rise, once, as each block enters the screen ----------
@@ -258,27 +314,34 @@ a.cover:hover img { transform: scale(1.02); }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 @media (min-width: 900px) {
-  .theme-toggle { grid-area: 1 / 9; justify-self: center; align-self: center; position: relative;
+  .theme-toggle { grid-area: 1 / 8; justify-self: center; align-self: center; position: relative;
     width: calc(40 * var(--p)); height: calc(40 * var(--p)); padding: calc(10 * var(--p)); }
   .theme-toggle svg { width: calc(20 * var(--p)); height: calc(20 * var(--p)); }
 }
 @media (max-width: 899.98px) {
   .theme-toggle { margin-left: 8px; margin-right: -10px; }
 }
-/* floating toggle: appears bottom-right after the header scrolls away; quiet frosted circle */
-.theme-toggle.theme-float {
-  position: fixed; z-index: 50; margin: 0; grid-area: auto;
-  right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px));
-  width: 44px; height: 44px; padding: 12px; color: var(--soft);
+/* floating nav: once the header scrolls away, a frosted pill rises at the bottom center with the logo,
+   the section links (the one you're reading is marked) and the theme toggle. Built by theme.js from the header. */
+.float-nav {
+  position: fixed; z-index: 50; left: 50%; bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; gap: 2px; padding: 6px 6px 6px 18px; border-radius: 999px;
   background: color-mix(in srgb, var(--paper) 78%, transparent);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent), 0 4px 16px color-mix(in srgb, var(--ink) 6%, transparent);
-  opacity: 0; translate: 0 8px; pointer-events: none; transition: opacity .3s ease, translate .3s ease, background .2s ease, color .2s ease;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent), 0 6px 24px color-mix(in srgb, var(--ink) 8%, transparent);
+  opacity: 0; translate: -50% 12px; pointer-events: none; transition: opacity .3s ease, translate .3s ease;
 }
-.theme-toggle.theme-float svg { width: 20px; height: 20px; }
-.theme-toggle.theme-float.on { opacity: 1; translate: 0 0; pointer-events: auto; }
-.theme-toggle.theme-float:hover { color: var(--ink); background: color-mix(in srgb, var(--paper) 92%, var(--ink)); }
-@media (prefers-reduced-motion: reduce) { .theme-toggle.theme-float { transition: none; translate: 0 0; } }
+.float-nav.on { opacity: 1; translate: -50% 0; pointer-events: auto; }
+.fn-logo { display: block; width: 30px; margin-right: 10px; color: var(--ink); }
+.fn-logo svg { display: block; width: 100%; height: auto; }
+.fn-logo:hover { text-decoration: none; }
+.fn-links { display: flex; gap: 2px; }
+.fn-links a { padding: 10px 14px; border-radius: 999px; font-size: 14px; line-height: 16px; font-weight: 500; color: var(--soft); white-space: nowrap; transition: background .2s ease, color .2s ease; }
+.fn-links a:hover { text-decoration: none; color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.fn-links a.is-on { color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.float-nav .theme-toggle { position: static; grid-area: auto; width: 36px; height: 36px; padding: 8px; margin: 0 0 0 4px; }
+.float-nav .theme-toggle svg { width: 20px; height: 20px; }
+@media (prefers-reduced-motion: reduce) { .float-nav { transition: none; translate: -50% 0; } }
 
 /* ---------- buttons (main button gradient is on; the --chip gradient colours are still kept for later) ----------
    Main button (Say Hello): white to very light grey in dark mode; in light mode the button is ink,
@@ -322,4 +385,29 @@ a.cover:hover img { transform: scale(1.02); }
   /* footer links keep their look, but each one is a 44px tall target; rows sit 24px apart so targets don't overlap */
   .links { row-gap: 24px; }
   .links a { padding-block: 12px; margin-block: -12px; }
+}
+
+/* phone header: logo, four section links, toggle. The toggle's 44px tap area may run past the edge so its icon
+   lines up with the page margin. Below 360 wide the links drop to their own line under the logo and toggle. */
+@media (max-width: 899.98px) {
+  .h-nav { gap: 12px; }
+  header.top .theme-toggle { margin-left: 0; margin-right: -12px; }
+}
+@media (max-width: 359.98px) {
+  header.top { flex-wrap: wrap; row-gap: 20px; }
+  header.top .theme-toggle { margin-left: auto; }
+  .h-nav { order: 3; flex-basis: 100%; margin-left: 0; gap: 20px; }
+}
+
+/* floating nav on phones: four links + toggle must fit in 320; the logo is left out (the header logo is the way back up) */
+@media (max-width: 599.98px) {
+  .float-nav { padding: 4px; gap: 0; max-width: calc(100vw - 24px); }
+  .fn-logo { display: none; }
+  .fn-links { gap: 0; }
+  .fn-links a { padding: 10px 9px; font-size: 13px; }
+  /* a case study can have five sections: the links scroll sideways inside the pill instead of overflowing it */
+  .fn-links { overflow-x: auto; scrollbar-width: none; }
+  .fn-links.scrolls { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 16px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 16px), transparent); }
+  .fn-links::-webkit-scrollbar { display: none; }
+  .float-nav .theme-toggle { margin-left: 0; }
 }

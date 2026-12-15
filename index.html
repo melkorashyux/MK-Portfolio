@@ -23,7 +23,7 @@
 
   <script>try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="home.css?v=33" />
+  <link rel="stylesheet" href="home.css?v=55" />
 </head>
 <body>
   <div class="home" id="top">
@@ -34,7 +34,8 @@
       </a>
       <nav class="h-nav" aria-label="Sections">
         <a href="#work">Work</a>
-        <a href="#experience">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
         <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
@@ -56,87 +57,82 @@
       <p class="desc">Mostly design, some code, a lot of side quests with AI.</p>
       <div class="hero-actions">
         <a class="cta" href="mailto:hi@mostafaelkorashy.com">Say Hello</a>
-        <p class="loc">Egypt<span class="loc-time"></span> – Open to work</p>
-        <script>
-          /* Mostafa's local time (Cairo, daylight saving included), e.g. "Egypt, 14:32 GMT+2". Updates every minute. */
-          (function () {
-            var el = document.currentScript.previousElementSibling.querySelector('.loc-time');
-            try {
-              var f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', timeZoneName: 'shortOffset' });
-              var tick = function () { el.textContent = ', ' + f.format(new Date()); };
-              tick(); setInterval(tick, 30000);
-            } catch (e) {}
-          })();
-        </script>
+        <p class="loc">Open to work</p>
       </div>
     </section>
 
     <section class="work" aria-labelledby="work">
+      <div class="stack">
       <h2 class="section-title work-title" id="work">Selected work</h2>
-
       <article class="card c1">
         <a class="cover" href="website-builder.html" tabindex="-1" aria-hidden="true">
-          <img class="device" src="assets/images/website-builder-cover.webp?v=4" srcset="assets/images/website-builder-cover-600.webp?v=4 600w, assets/images/website-builder-cover-800.webp?v=4 800w, assets/images/website-builder-cover.webp?v=4 1184w" sizes="(min-width: 900px) min(592px, 41.12vw), calc(100vw - 40px)" alt="" width="1184" height="768" fetchpriority="high" decoding="async" />
+          <img class="device" src="assets/images/website-builder-cover.webp?v=4" srcset="assets/images/website-builder-cover-600.webp?v=4 600w, assets/images/website-builder-cover-800.webp?v=4 800w, assets/images/website-builder-cover.webp?v=4 1184w" sizes="(min-width: 900px) min(1000px, 70vw), calc(100vw - 40px)" alt="" width="1184" height="768" fetchpriority="high" decoding="async" />
         </a>
         <div class="card-meta">
           <p class="card-kicker">Ynmo · Web</p>
           <h3 class="card-title"><a href="website-builder.html">Website builder</a></h3>
           <p class="card-desc">A guided builder 98+ non-technical center owners used to publish their own website.</p>
         </div>
+        <a class="card-go" href="website-builder.html" tabindex="-1" aria-hidden="true">View case study <span aria-hidden="true">&rarr;</span></a>
       </article>
 
       <article class="card c2">
         <a class="cover" href="daycare-activities.html" tabindex="-1" aria-hidden="true">
-          <img class="device" src="assets/images/daycare-activities-cover.webp?v=3" srcset="assets/images/daycare-activities-cover-600.webp?v=3 600w, assets/images/daycare-activities-cover-800.webp?v=3 800w, assets/images/daycare-activities-cover.webp?v=3 1184w" sizes="(min-width: 900px) min(592px, 41.12vw), calc(100vw - 40px)" alt="" width="1184" height="768" decoding="async" />
+          <img class="device" src="assets/images/daycare-activities-cover.webp?v=3" srcset="assets/images/daycare-activities-cover-600.webp?v=3 600w, assets/images/daycare-activities-cover-800.webp?v=3 800w, assets/images/daycare-activities-cover.webp?v=3 1184w" sizes="(min-width: 900px) min(1000px, 70vw), calc(100vw - 40px)" alt="" width="1184" height="768" decoding="async" />
         </a>
         <div class="card-meta">
           <p class="card-kicker">Ynmo · Mobile</p>
           <h3 class="card-title"><a href="daycare-activities.html">Daycare activities</a></h3>
           <p class="card-desc">How teachers share a child&rsquo;s day, and how parents see it.</p>
         </div>
+        <a class="card-go" href="daycare-activities.html" tabindex="-1" aria-hidden="true">View case study <span aria-hidden="true">&rarr;</span></a>
       </article>
 
       <article class="card c3">
         <a class="cover" href="family-subscription.html" tabindex="-1" aria-hidden="true">
-          <img class="device" src="assets/images/family-subscription-cover.webp?v=2" srcset="assets/images/family-subscription-cover-600.webp?v=2 600w, assets/images/family-subscription-cover-800.webp?v=2 800w, assets/images/family-subscription-cover.webp?v=2 1184w" sizes="(min-width: 900px) min(592px, 41.12vw), calc(100vw - 40px)" alt="" width="1184" height="768" loading="lazy" decoding="async" />
+          <img class="device" src="assets/images/family-subscription-cover.webp?v=2" srcset="assets/images/family-subscription-cover-600.webp?v=2 600w, assets/images/family-subscription-cover-800.webp?v=2 800w, assets/images/family-subscription-cover.webp?v=2 1184w" sizes="(min-width: 900px) min(1000px, 70vw), calc(100vw - 40px)" alt="" width="1184" height="768" loading="lazy" decoding="async" />
         </a>
         <div class="card-meta">
           <p class="card-kicker">Ynmo · Mobile web</p>
           <h3 class="card-title"><a href="family-subscription.html">Family subscription</a></h3>
           <p class="card-desc">Auditing my own design with the Six Minds framework.</p>
         </div>
+        <a class="card-go" href="family-subscription.html" tabindex="-1" aria-hidden="true">View case study <span aria-hidden="true">&rarr;</span></a>
       </article>
 
       <article class="card c4">
         <a class="cover" href="visual-brain.html" tabindex="-1" aria-hidden="true">
-          <img class="device" src="assets/images/visual-brain-cover.webp?v=4" srcset="assets/images/visual-brain-cover-600.webp?v=4 600w, assets/images/visual-brain-cover-800.webp?v=4 800w, assets/images/visual-brain-cover.webp?v=4 1184w" sizes="(min-width: 900px) min(592px, 41.12vw), calc(100vw - 40px)" alt="" width="1184" height="768" loading="lazy" decoding="async" />
+          <img class="device" src="assets/images/visual-brain-cover.webp?v=4" srcset="assets/images/visual-brain-cover-600.webp?v=4 600w, assets/images/visual-brain-cover-800.webp?v=4 800w, assets/images/visual-brain-cover.webp?v=4 1184w" sizes="(min-width: 900px) min(1000px, 70vw), calc(100vw - 40px)" alt="" width="1184" height="768" loading="lazy" decoding="async" />
         </a>
         <div class="card-meta">
           <p class="card-kicker">Side project · Design and code</p>
           <h3 class="card-title"><a href="visual-brain.html">Visual Brain</a></h3>
           <p class="card-desc">A local-first inspiration library I designed and built.</p>
         </div>
+        <a class="card-go" href="visual-brain.html" tabindex="-1" aria-hidden="true">View case study <span aria-hidden="true">&rarr;</span></a>
       </article>
+      <div class="stack-tail" aria-hidden="true"></div>
+      </div>
     </section>
 
     <section class="experience" aria-labelledby="experience">
       <h2 class="section-title exp-title" id="experience">Experience</h2>
       <ol class="xp">
-        <li>Started coding, built Visual Brain<span class="year">2026</span></li>
-        <li>Product Designer, Ynmo<span class="year">2024–now</span></li>
-        <li>Military service<span class="year">2023</span></li>
-        <li>Product Designer, Ynmo<span class="year">2022</span></li>
-        <li>UI/UX, Suvie (freelance)<span class="year">2021</span></li>
-        <li>UI/UX, Reliant Technology Services<span class="year">2021</span></li>
-        <li>Moved into UI/UX<span class="year">2020</span></li>
-        <li>Freelance logo designer<span class="year">2019</span></li>
-        <li>Graphic Design, Applied Arts<span class="year">2017</span></li>
+        <li><span class="xp-t">Started coding, built Visual Brain</span><span class="year">2026</span></li>
+        <li><span class="xp-t">Product Designer, Ynmo</span><span class="year">2024–now</span></li>
+        <li><span class="xp-t">Military service</span><span class="year">2023</span></li>
+        <li><span class="xp-t">Product Designer, Ynmo</span><span class="year">2022</span></li>
+        <li><span class="xp-t">UI/UX, Suvie (freelance)</span><span class="year">2021</span></li>
+        <li><span class="xp-t">UI/UX, Reliant Business Valuation</span><span class="year">2021</span></li>
+        <li><span class="xp-t">Moved into UI/UX</span><span class="year">2020</span></li>
+        <li><span class="xp-t">Freelance logo designer</span><span class="year">2019</span></li>
+        <li><span class="xp-t">Graphic Design, Applied Arts</span><span class="year">2017</span></li>
       </ol>
     </section>
 
     <section class="about" aria-labelledby="about">
       <h2 class="section-title about-title" id="about">About</h2>
-      <p class="about-text">Hi, I&rsquo;m Mostafa. I came to product design from graphic design in 2020, and I&rsquo;ve worked remotely ever since: first for a US company, now at Ynmo, designing for daycare owners, teachers and parents in Arabic and English. I like making complicated things simple for people who aren&rsquo;t tech people. And I code, so what I design is what ships.</p>
+      <p class="about-text">Hi, I&rsquo;m Mostafa. I came to product design from graphic design in 2020, and I&rsquo;ve worked remotely ever since: first for a US company, <a class="co" href="https://reliantvalue.com/" target="_blank" rel="noopener">Reliant Business Valuation</a>, now at <a class="co" href="https://ynmodata.com/en/" target="_blank" rel="noopener">Ynmo</a>, designing for daycare owners, teachers and parents in Arabic and English. I like making complicated things simple for people who aren&rsquo;t tech people. And I code, so what I design is what ships.</p>
     </section>
     </main>
 
@@ -150,10 +146,12 @@
         <a href="https://x.com/melkorashyux" target="_blank" rel="noopener">X (Twitter)</a>
         <a href="resume" target="_blank" rel="noopener">Résumé (PDF)</a>
       </nav>
+      <p class="clock" aria-label="Mostafa’s local time">Egypt GMT+2</p>
     </footer>
 
   </div>
-  <script src="reveal.js?v=6"></script>
-  <script src="theme.js?v=5"></script>
+  <script src="reveal.js?v=7"></script>
+  <script src="stack.js?v=5"></script>
+  <script src="theme.js?v=12"></script>
 </body>
 </html>

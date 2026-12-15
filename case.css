@@ -76,16 +76,16 @@
   .pn { gap: calc(8 * var(--p)); align-self: end; }
 
   /* hero title: 120/72, Switzer's baseline lands 80px into the line, shift -8 onto the module's bottom edge */
-  .cs-h1 { font-size: calc(120 * var(--p)); line-height: calc(72 * var(--p)); top: calc(-8 * var(--p)); text-align: center; white-space: nowrap; }
-  .center { text-align: center; }
+  .cs-h1 { font-size: calc(120 * var(--p)); line-height: calc(72 * var(--p)); top: calc(-8 * var(--p)); white-space: nowrap; }
   /* a stat uses the page title style: 120/72 on one module row, baseline on the module's bottom edge */
   .cs-stat { font-size: calc(96 * var(--p)); line-height: calc(72 * var(--p)); top: calc(-8 * var(--p)); white-space: nowrap; }
   .cs-next { font-size: calc(88 * var(--p)); line-height: calc(72 * var(--p)); top: calc(4 * var(--p)); text-align: center; white-space: nowrap; }
 
   /* the shared footer from home.css, placed inside this page's last section */
   .case .ftitle { grid-area: 1 / 1 / span 1 / span 12; }
-  .case .fcta { grid-area: 2 / 6 / span 1 / span 2; }
-  .case .links { grid-area: 3 / 1 / span 1 / span 12; }
+  .case .fcta { grid-area: 2 / 1 / span 1 / span 2; }
+  .case .links { grid-area: 3 / 1 / span 1 / span 8; }
+  .case .clock { grid-area: 3 / 9 / span 1 / span 4; }
 }
 
 /* ---------- phone ---------- */
@@ -110,8 +110,7 @@
   .cs-pn .pn { flex: 1 1 0; min-width: 0; }
   .pn-label { font-size: 14px; line-height: 16px; }
   .pn-t { font-size: 24px; line-height: 32px; }
-  .cs-h1 { font-size: min(64px, 16vw); line-height: 1; text-align: center; margin-top: 48px; }
-  .center { text-align: center; }
+  .cs-h1 { font-size: min(64px, 16vw); line-height: 1; margin-top: 48px; }
   .cs-media { aspect-ratio: 16 / 10; }
   .cs-stat { font-size: 48px; line-height: 56px; }
   .cs-next { font-size: 40px; line-height: 52px; text-align: center; }
