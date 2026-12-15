@@ -142,3 +142,20 @@
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
   var dg = document.createElement('script'); dg.src = 'dev-grid.js?v=1'; dg.defer = true; document.head.appendChild(dg);
 }
+
+// phones: the header has no Experience link, so About lands on Experience (it sits just above About)
+(function () {
+  var phone = window.matchMedia('(max-width: 899.98px)');
+  document.querySelectorAll('header.top .h-nav a[href$="#about"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!phone.matches) return;
+      var url = a.getAttribute('href').replace(/#about$/, '#experience');
+      var here = url.charAt(0) === '#' || url.split('#')[0] === location.pathname.split('/').pop();
+      var target = here && document.getElementById('experience');
+      if (!target) { e.preventDefault(); location.href = url; return; }
+      e.preventDefault();
+      target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      history.replaceState(null, '', '#experience');
+    });
+  });
+})();
