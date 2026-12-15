@@ -160,7 +160,6 @@ a.co:hover::after, a.co:focus-visible::after, .links a:hover::after, .links a:fo
   .stack .card {
     display: block; position: sticky; top: calc(var(--card-top) + var(--i, 0) * 12px);
     height: min(calc(100svh - var(--card-top) - var(--card-bottom)), calc(800 * var(--p)));
-    background: var(--cover);
     transform-origin: 0 0;
   }
   /* the scroll gap sits above each card (not below), so a card's margin never cuts its sticky time short */
@@ -170,14 +169,18 @@ a.co:hover::after, a.co:focus-visible::after, .links a:hover::after, .links a:fo
   .stack .card-meta > *, .card-go { opacity: var(--meta, 1); }   /* children, because .c1 .card-meta has an entrance animation that holds its own opacity */
   /* in the spread the cards land on the Penpot grid (2 x 2, 6 columns each); this is the card meta under each cover */
   .card-cap {
-    position: absolute; top: 100%; left: 0; width: calc(592 * var(--p)); padding-top: calc(32 * var(--p));
+    position: absolute; top: var(--ch, 100%); left: 0; width: calc(592 * var(--p)); padding-top: calc(32 * var(--p));
     transform: scale(var(--inv, 1)); transform-origin: 0 0; opacity: var(--cap, 0);
     display: flex; flex-direction: column; gap: calc(8 * var(--p)); pointer-events: none;
   }
   .card-cap.on { pointer-events: auto; }
-  .stack .card::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--dim, 0); pointer-events: none; }
-  .stack .cover { position: absolute; inset: 0; background: none; }
-  .stack .cover img.device { padding: calc(48 * var(--p)) calc(64 * var(--p)) calc(152 * var(--p)); }
+  /* the cover is the card's visible box: full card height while stacking; in the spread stack.js shortens it (--ch)
+     to the live grid's 592 x 384 and drops the padding (--pad), so the device fills it like on the grid */
+  .stack .cover { position: absolute; top: 0; left: 0; right: 0; height: var(--ch, 100%); }
+  .stack .cover::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--dim, 0); pointer-events: none; }
+  .stack .cover img.device {
+    padding: calc(var(--pad, 1) * 48 * var(--p)) calc(var(--pad, 1) * 64 * var(--p)) calc(var(--pad, 1) * 152 * var(--p));
+  }
   .stack .card-meta { position: absolute; left: calc(40 * var(--p)); bottom: calc(40 * var(--p)); max-width: calc(600 * var(--p)); }
   .card-go {
     position: absolute; right: calc(40 * var(--p)); bottom: calc(40 * var(--p));

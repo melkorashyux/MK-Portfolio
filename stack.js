@@ -28,7 +28,7 @@
 
   function reset() {
     cards.forEach(function (c, i) {
-      c.style.transform = ''; ['--dim', '--meta', '--inv'].forEach(function (p) { c.style.removeProperty(p); });
+      c.style.transform = ''; ['--dim', '--meta', '--inv', '--ch', '--pad'].forEach(function (p) { c.style.removeProperty(p); });
       caps[i].style.removeProperty('--cap'); caps[i].classList.remove('on');
     });
     stack.style.marginBottom = '';
@@ -59,11 +59,14 @@
     var shift = tops[last] - stickTop(last);   // 0 while pinned, negative once the stack scrolls away
     var e = ease(clamp(past / (T * SPREAD)));
 
-    // target grid (Penpot): 2 columns of 6, cover then meta; the next cover starts 240 below the one above's bottom
+    // target grid, as on the live site: 2 columns of 6, each cover 592 x 384 with its meta underneath,
+    // the first row 25 under the title, the next cover 240 below the one above's bottom
     var p = W / 1216, gap = 32 * p, COLS = 2;
-    var w = (W - gap * (COLS - 1)) / COLS, s = w / W, h = H * s;
+    var w = (W - gap * (COLS - 1)) / COLS, s = w / W, h = w * 384 / 592;
     var stepY = h + 240 * p, META = 208 * p;   // 32 gap + 176 meta
-    var rowTop = stickTop(0) + 64 * p;
+    var tStick = title ? parseFloat(ts.top) || 0 : stickTop(0) - 25 * p;
+    var rowTop = tStick + (title ? title.offsetHeight : 0) + 25 * p;
+    var ch = lerp(H, h / s, e);                 // cover height in card pixels: the full card, then the grid's 592 x 384
 
     cards.forEach(function (c, i) {
       var next = cards[i + 1], t = 0;
@@ -77,6 +80,8 @@
       c.style.setProperty('--dim', (0.3 * t * (1 - e)).toFixed(3));
       c.style.setProperty('--meta', clamp(1 - e * 3).toFixed(3));
       c.style.setProperty('--inv', (1 / sc).toFixed(4));
+      c.style.setProperty('--ch', ch.toFixed(1) + 'px');
+      c.style.setProperty('--pad', (1 - e).toFixed(3));
       var cv = clamp((e - 0.7) / 0.3);
       caps[i].style.setProperty('--cap', cv.toFixed(3));
       caps[i].classList.toggle('on', cv > 0.5);
@@ -84,7 +89,6 @@
 
     // the pinned title leaves together with the cards once the stack lets go
     if (title) {
-      var tStick = parseFloat(ts.top) || 0;
       var tNow = Math.min(Math.max(sTop + parseFloat(ts.marginTop), tStick), sBottom - title.offsetHeight - parseFloat(ts.marginBottom));
       var tWant = Math.min(tNow, tStick + shift);
       title.style.transform = tWant < tNow ? 'translateY(' + (tWant - tNow).toFixed(2) + 'px)' : '';
