@@ -404,7 +404,7 @@ a.co:hover::after, a.co:focus-visible::after, .links a:hover::after, .links a:fo
 
 /* floating nav on phones: four links + toggle must fit in 320; the logo is left out (the header logo is the way back up) */
 @media (max-width: 599.98px) {
-  .float-nav { padding: 4px; gap: 0; max-width: calc(100vw - 24px); }
+  .float-nav { padding: 4px; gap: 0; max-width: calc(100vw - 24px); bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
   .fn-logo { display: none; }
   .fn-links { gap: 0; }
   .fn-links a { padding: 10px 9px; font-size: 13px; }
