@@ -244,7 +244,7 @@ a.co:hover::after, a.co:focus-visible::after, .links a:hover::after, .links a:fo
   .xp .year { flex-basis: 96px; font-size: 16px; }
 
   .contact { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-top: 104px; }
-  .ftitle { font-size: 42px; line-height: 48px; margin-bottom: 24px; }   /* extra air above Say Hello (contact gap 24 + 24) */
+  .ftitle { font-size: 42px; line-height: 48px; margin-bottom: -8px; }   /* 16 above Say Hello (contact gap 24 - 8), the same as About title to text */
   .clock { font-size: 14px; line-height: 16px; }
   .links { flex-wrap: wrap; column-gap: 24px; row-gap: 8px; font-size: 16px; line-height: 20px; }
 }
