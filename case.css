@@ -41,6 +41,8 @@
 .pn-label { font-weight: 500; color: var(--muted); }
 .pn-t { font-weight: 500; letter-spacing: -0.03em; color: var(--ink); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: text-decoration-color .2s ease; }
 .pn:hover .pn-t, .pn:focus-visible .pn-t { text-decoration-color: currentColor; }
+/* ui-wiki 10: headings that wrap break into even lines */
+.cs-goal, .cs-dt, .pn-t { text-wrap: balance; }
 
 /* ---------- desktop ---------- */
 @media (min-width: 900px) {
@@ -146,3 +148,10 @@
   /* desktop rows: 6px padding + 28px line, so the first line's centre is 20px down */
   .cs-tight:not(.cs-minds) li::before { left: calc(-20 * var(--p)); top: calc(17.5 * var(--p)); width: calc(5 * var(--p)); height: calc(5 * var(--p)); }
 }
+
+/* Outcome: a link to one live result under the stat (Website builder) */
+.cs-live { color: var(--muted); font-weight: 400; }
+.cs-live a.co { color: inherit; }
+.cs-live a.co:hover { color: var(--ink); }
+@media (min-width: 900px) { .cs-live { font-size: calc(24 * var(--p)); line-height: calc(32 * var(--p)); align-self: center; position: relative; } }
+@media (max-width: 899.98px) { .cs-live { font-size: 18px; line-height: 24px; } }

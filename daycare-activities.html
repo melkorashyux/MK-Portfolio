@@ -20,8 +20,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <script>try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="home.css?v=60" />
-  <link rel="stylesheet" href="case.css?v=34" />
+  <link rel="stylesheet" href="home.css?v=68" />
+  <link rel="stylesheet" href="case.css?v=36" />
 </head>
 <body>
   <div class="case" id="top">
@@ -79,8 +79,8 @@
       <div class="gap-top" style="grid-area: 7 / 1 / span 4 / span 5">
         <p class="cs-label">02 · Family app</p>
         <h3 class="cs-dt">The latest on the home screen</h3>
-        <p class="cs-p">The business asked for a social feed. The home screen now lists the child&rsquo;s latest activities, and parents can load more or refresh to see new ones. Parents and teachers can also react and comment.</p>
-        <p class="cs-why"><b>Why:</b> it&rsquo;s the first screen parents see, so they don&rsquo;t have to go looking for new activities.</p>
+        <p class="cs-p">The business asked for a social feed: the child&rsquo;s latest activities on the home screen, with reactions and comments. I wanted it to refresh itself every few seconds. That didn&rsquo;t fit the developers&rsquo; constraints, so we settled on an &ldquo;Update now&rdquo; button that appears when something new arrives.</p>
+        <p class="cs-why"><b>Why:</b> parents still know right away when there&rsquo;s news, and the feed doesn&rsquo;t jump while they&rsquo;re reading.</p>
       </div>
       <figure class="cs-media" style="grid-area: 7 / 7 / span 4 / span 6; margin: 0"><img class="device" src="assets/images/da-02-feed.png?v=2" alt="Family app: the latest activities on the home screen with reactions, and an activity with teacher and parent comments (Arabic interface)" width="1184" height="768" loading="lazy" decoding="async" /></figure>
       <div class="gap-top" style="grid-area: 12 / 1 / span 4 / span 5">
@@ -108,8 +108,8 @@
 
     <section class="cs-grid" aria-labelledby="s-outcome">
       <h2 class="section-title" id="s-outcome" style="grid-area: 1 / 1 / span 1 / span 12">Outcome</h2>
-      <p class="cs-stat" style="grid-area: 2 / 1 / span 1 / span 12">Shipped</p>
-      <p class="cs-goal" style="grid-area: 3 / 1 / span 1 / span 12">in the teacher and family apps at once.</p>
+      <p class="cs-stat" style="grid-area: 2 / 1 / span 1 / span 12">No more lost photos</p>
+      <p class="cs-goal" style="grid-area: 3 / 1 / span 1 / span 12">Parents stopped telling support they can&rsquo;t find their child&rsquo;s photos.</p>
       <figure class="cs-quote gap-top" style="grid-area: 5 / 1 / span 2 / span 12; margin: 0">
         <blockquote>
           <p class="cs-goal">&ldquo;Now, after the new update, the app is fun. It&rsquo;s like Instagram. 👏👏👏&rdquo;</p>
@@ -118,17 +118,33 @@
       </figure>
     </section>
 
+    <!-- Reflection -->
+    <section class="cs-grid" aria-labelledby="s-reflection">
+      <h2 class="section-title" id="s-reflection" style="grid-area: 1 / 1 / span 1 / span 12">Reflection</h2>
+      <div style="grid-area: 2 / 1 / span 2 / span 6">
+        <p class="cs-label">What worked</p>
+        <p class="cs-p" style="margin-top: 8px">Designing the teacher&rsquo;s form and the parent&rsquo;s view as one flow, in both apps at once.</p>
+      </div>
+      <div class="gap-top" style="grid-area: 2 / 7 / span 2 / span 6">
+        <p class="cs-label">What I&rsquo;d do differently</p>
+        <ul class="cs-list cs-tight" style="margin-top: 2px">
+          <li>Measure photo views before and after launch</li>
+          <li>Ask support to tag photo complaints, so the drop has a number</li>
+        </ul>
+      </div>
+    </section>
+
     <!-- Previous / next case study -->
     <nav class="cs-grid cs-pn" aria-label="More case studies">
       <a class="pn" href="website-builder.html" style="grid-area: 1 / 1 / span 1 / span 6"><span class="pn-label">&larr; Previous</span><span class="pn-t">Website builder</span></a>
-      <a class="pn r" href="family-subscription.html" style="grid-area: 1 / 7 / span 1 / span 6"><span class="pn-label">Next &rarr;</span><span class="pn-t">Family subscription</span></a>
+      <a class="pn r" href="visual-brain.html" style="grid-area: 1 / 7 / span 1 / span 6"><span class="pn-label">Next &rarr;</span><span class="pn-t">Visual Brain</span></a>
     </nav>
 
     <!-- Contact (centered) -->
     <section class="cs-grid" aria-label="Contact">
       <footer class="contact">
         <h2 class="ftitle" id="contact">Let&rsquo;s work together.</h2>
-        <a class="cta fcta" href="mailto:hi@mostafaelkorashy.com">Say Hello</a>
+        <a class="cta fcta" href="mailto:hi@mostafaelkorashy.com">Say Hello <span aria-hidden="true">&rarr;</span></a>
         <nav class="links" aria-label="Contact and profiles">
           <a href="mailto:hi@mostafaelkorashy.com">hi@mostafaelkorashy.com</a>
           <a href="https://www.linkedin.com/in/melkorashyux/" target="_blank" rel="noopener">LinkedIn</a>
@@ -147,6 +163,6 @@
       document.querySelectorAll('.cs-video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
     }
   </script>
-  <script src="theme.js?v=13"></script>
+  <script src="theme.js?v=14"></script>
 </body>
 </html>

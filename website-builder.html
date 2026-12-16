@@ -20,8 +20,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <script>try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="home.css?v=60" />
-  <link rel="stylesheet" href="case.css?v=34" />
+  <link rel="stylesheet" href="home.css?v=68" />
+  <link rel="stylesheet" href="case.css?v=36" />
 </head>
 <body>
   <div class="case" id="top">
@@ -73,9 +73,9 @@
     <!-- Key decisions -->
     <section class="cs-grid" aria-labelledby="s-decisions">
       <h2 class="section-title" id="s-decisions" style="grid-area: 1 / 1 / span 1 / span 12">Key decisions</h2>
-      <p class="cs-p" style="grid-area: 2 / 1 / span 1 / span 8">I had no access to owners, so each decision follows an established UX principle and was checked with the developers.</p>
+      <p class="cs-p" style="grid-area: 2 / 1 / span 1 / span 8">Each decision follows an established UX principle. I worked directly with the 2 front-end developers, often without a PM in between, to keep design and code aligned.</p>
       <div class="gap-top" style="grid-area: 4 / 1 / span 4 / span 5">
-        <p class="cs-label">01 · Visibility of system status</p>
+        <p class="cs-label">01 · Owners couldn&rsquo;t tell how their site would look</p>
         <h3 class="cs-dt">Live preview</h3>
         <p class="cs-p">A live preview next to the form, switching between desktop, tablet and mobile.</p>
         <p class="cs-why"><b>Why:</b> owners see every change the moment they make it, with no guessing and no publishing to check.</p>
@@ -84,7 +84,7 @@
         <video class="cs-video" src="assets/video/wb-00-live-preview.mp4" poster="assets/video/wb-00-live-preview.jpg" muted loop playsinline autoplay preload="none" aria-label="Live preview: each edit in the form shows up in the site preview right away (screen recording)"></video>
       </figure>
       <div class="gap-top" style="grid-area: 9 / 1 / span 4 / span 5">
-        <p class="cs-label">02 · Recognition rather than recall</p>
+        <p class="cs-label">02 · A blank field didn&rsquo;t tell owners what to write</p>
         <h3 class="cs-dt">Pre-filled content</h3>
         <p class="cs-p">Every field starts with real example content, so owners understand what it&rsquo;s for.</p>
         <p class="cs-why"><b>Why:</b> an example shows owners what good looks like; a blank field shows them nothing.</p>
@@ -93,7 +93,7 @@
         <img src="assets/images/wb-04-adding-content.jpg" alt="Adding content: each field starts with example text the owner can edit" width="2400" height="1832" loading="lazy" decoding="async" />
       </figure>
       <div class="gap-top" style="grid-area: 14 / 1 / span 4 / span 5">
-        <p class="cs-label">03 · Error prevention</p>
+        <p class="cs-label">03 · Owners could pick colors that make text unreadable</p>
         <h3 class="cs-dt">Locked background color</h3>
         <p class="cs-p">Owners start from ready-made palettes and can change any color except the background.</p>
         <p class="cs-why"><b>Why:</b> less risk of unreadable text, while every site still feels like their own.</p>
@@ -102,16 +102,16 @@
         <img src="assets/images/wb-05-color-customization.jpg" alt="Color customization: ready-made palettes with a locked background color" width="1800" height="1656" loading="lazy" decoding="async" />
       </figure>
       <div class="gap-top" style="grid-area: 19 / 1 / span 4 / span 5">
-        <p class="cs-label">04 · Consistency and standards</p>
+        <p class="cs-label">04 · Owners needed choice, and 2 developers had to maintain it</p>
         <h3 class="cs-dt">3 &times; 3 section system</h3>
-        <p class="cs-p">Every section comes in 3 layouts &times; 3 styles: minimal, modern and fun.</p>
-        <p class="cs-why"><b>Why:</b> real choice for owners, and a known set for the 2 developers to build and maintain.</p>
+        <p class="cs-p">I started out designing a smaller Framer: a free-form editor where owners could build anything. After the first alignment with the team, we scaled it back to sections. Owners pick one style for the whole site (minimal, modern or fun), then 1 of 3 layouts for each section.</p>
+        <p class="cs-why"><b>Why:</b> every site stays consistent, owners still get real choice, and 2 developers can maintain every combination.</p>
       </div>
       <figure class="cs-media" style="grid-area: 19 / 7 / span 4 / span 6; margin: 0">
         <img style="object-fit: contain; background: #FFFFFF" src="assets/images/wb-07-layouts-styles.jpg" alt="The 3 by 3 section system: 3 layouts in 3 styles" width="2400" height="1662" loading="lazy" decoding="async" />
       </figure>
       <div class="gap-top" style="grid-area: 24 / 1 / span 4 / span 5">
-        <p class="cs-label">05 · Help in context</p>
+        <p class="cs-label">05 · Owners didn&rsquo;t know what each section was for</p>
         <h3 class="cs-dt">Plain-language guidance</h3>
         <p class="cs-p">Every section and setting explains what it is and why visitors need it, right where owners use it.</p>
         <p class="cs-why"><b>Why:</b> owners can finish their site without a help center or a support call.</p>
@@ -125,7 +125,8 @@
     <section class="cs-grid" aria-labelledby="s-outcome">
       <h2 class="section-title" id="s-outcome" style="grid-area: 1 / 1 / span 1 / span 12">Outcome</h2>
       <p class="cs-stat" aria-hidden="true" style="grid-area: 2 / 1 / span 1 / span 3">98+</p>
-      <p class="cs-goal" style="grid-area: 2 / 4 / span 1 / span 9; align-self: end">websites built and published by owners with no technical background.</p>
+      <p class="cs-goal" style="grid-area: 2 / 4 / span 1 / span 9; align-self: end">websites published in 9 months, all live in the marketplace.</p>
+      <p class="cs-live" style="grid-area: 3 / 1 / span 1 / span 12"><a class="co" href="https://ispeakcenterqatar.portal.ynmo.ai/ar" target="_blank" rel="noopener">See one live: Ispeak Center, Qatar</a></p>
     </section>
 
     <!-- Reflection -->
@@ -138,7 +139,6 @@
       <div class="gap-top" style="grid-area: 2 / 7 / span 2 / span 6">
         <p class="cs-label">What I&rsquo;d do differently</p>
         <ul class="cs-list cs-tight" style="margin-top: 2px">
-          <li>Talk to owners early</li>
           <li>Test the flow with 5 owners before launch</li>
           <li>Agree on success metrics with the PM up front</li>
         </ul>
@@ -155,7 +155,7 @@
     <section class="cs-grid" aria-label="Contact">
       <footer class="contact">
         <h2 class="ftitle" id="contact">Let&rsquo;s work together.</h2>
-        <a class="cta fcta" href="mailto:hi@mostafaelkorashy.com">Say Hello</a>
+        <a class="cta fcta" href="mailto:hi@mostafaelkorashy.com">Say Hello <span aria-hidden="true">&rarr;</span></a>
         <nav class="links" aria-label="Contact and profiles">
           <a href="mailto:hi@mostafaelkorashy.com">hi@mostafaelkorashy.com</a>
           <a href="https://www.linkedin.com/in/melkorashyux/" target="_blank" rel="noopener">LinkedIn</a>
@@ -174,6 +174,6 @@
       document.querySelectorAll('.cs-video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
     }
   </script>
-  <script src="theme.js?v=13"></script>
+  <script src="theme.js?v=14"></script>
 </body>
 </html>

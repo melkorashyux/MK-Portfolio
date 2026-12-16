@@ -4,11 +4,12 @@
       6 columns wide with its kicker, title and description underneath, and the page carries on from there. */
 (function () {
   var stack = document.querySelector('.stack');
-  if (!stack) return;
+  if (!stack || document.documentElement.classList.contains('grid-view')) return;   // ?grid: plain grid prototype, no stack motion
   var cards = [].slice.call(stack.querySelectorAll('.card'));
   var tail = stack.querySelector('.stack-tail');
   var title = stack.querySelector('.work-title');   // pinned above the cards; leaves together with them
   var wide = window.matchMedia('(min-width: 900px)');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');   // ui-wiki 1: no shrinking deck, the spread is a cut
   var n = cards.length;
 
   // card meta under each cover in the spread grid (a copy of the card's own kicker, title and description)
@@ -57,7 +58,7 @@
     var last = n - 1;
     var past = stickTop(last) - (sTop + head + last * (H + M));
     var shift = tops[last] - stickTop(last);   // 0 while pinned, negative once the stack scrolls away
-    var e = ease(clamp(past / (T * SPREAD)));
+    var e = still.matches ? (past > T * SPREAD / 2 ? 1 : 0) : ease(clamp(past / (T * SPREAD)));
 
     // target grid, as on the live site: 2 columns of 6, each cover 592 x 384 with its meta underneath,
     // the first row 25 under the title, the next cover 240 below the one above's bottom
@@ -70,7 +71,7 @@
 
     cards.forEach(function (c, i) {
       var next = cards[i + 1], t = 0;
-      if (next) t = clamp(1 - (tops[i + 1] - tops[i]) / H);
+      if (next && !still.matches) t = clamp(1 - (tops[i + 1] - tops[i]) / H);
       var d = 1 - 0.06 * t;                       // deck: covered cards shrink around their top center
       var col = i % COLS, row = Math.floor(i / COLS);
       var x = lerp((1 - d) * W / 2, col * (w + gap), e);

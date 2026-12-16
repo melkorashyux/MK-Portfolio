@@ -8,8 +8,8 @@
     ['.about-title', '.about-text'],
     ['.ftitle', '.fcta', '.links']
   ];
-  var STEP = 70;   // stagger between blocks inside a section
-  var DONE = 70;   // next section follows right away, so nothing sits blank while you scroll
+  var STEP = 40;   // stagger between blocks inside a section
+  var DONE = 40;   // next section follows right away, so nothing sits blank while you scroll
 
   var seq = [];
   sections.forEach(function (sels, s) {

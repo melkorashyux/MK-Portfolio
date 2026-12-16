@@ -41,12 +41,13 @@ body {
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none; /* ui-wiki 9: never fake a bold or italic Geist Serif */
   text-wrap: pretty; /* even line lengths; theme.js also guarantees no single word on the last line */
 }
 h1, h2, h3, p, ol { margin: 0; padding: 0; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
-a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+@media (hover: hover) { a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } }   /* ui-wiki 8: no sticky hover after a tap */
 a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
 /* ---------- shared pieces ---------- */
@@ -65,8 +66,8 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 }
 .cta:hover { text-decoration: none; background: #2A2A2A; }
 .cover { background: var(--cover); overflow: hidden; display: flex; align-items: center; justify-content: center; }
-.cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
-a.cover:hover img { transform: scale(1.02); }
+.cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1); }   /* ui-wiki 3: hover 120-180ms */
+@media (hover: hover) { a.cover:hover img { transform: scale(1.02); } }
 /* device mockups (transparent PNGs, 1184 x 768): show the whole device on the theme's cover color */
 .cover img.device { object-fit: contain; }
 .cover .small { font-weight: 500; }
@@ -163,7 +164,7 @@ a.co:hover::after, a.co:focus-visible::after, .links a:hover::after, .links a:fo
     transform-origin: 0 0;
   }
   /* the scroll gap sits above each card (not below), so a card's margin never cuts its sticky time short */
-  .stack .card + .card { margin-top: 33svh; }
+  .stack .card + .card { margin-top: 0; }   /* was 33svh: each card now arrives as the one before it pins, so all four show about 1 screen sooner */
   /* scroll room after the last card: the deck spreads into a row of all four projects, holds, then lets go */
   .stack-tail { height: 100svh; }
   .stack .card-meta > *, .card-go { opacity: var(--meta, 1); }   /* children, because .c1 .card-meta has an entrance animation that holds its own opacity */
@@ -186,7 +187,7 @@ a.co:hover::after, a.co:focus-visible::after, .links a:hover::after, .links a:fo
     position: absolute; right: calc(40 * var(--p)); bottom: calc(40 * var(--p));
     font-size: calc(18 * var(--p)); line-height: calc(24 * var(--p)); font-weight: 500; color: var(--ink);
   }
-  .card:hover .card-go { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  @media (hover: hover) { .card:hover .card-go { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } }
 
   /* Experience and About: title on the left (columns 1-4), content on the right (columns 5-12), like Pentagram and
      Locomotive. Experience is a list: the entry on the left, the year at the far right, a hairline between rows.
@@ -260,14 +261,14 @@ a.co:hover::after, a.co:focus-visible::after, .links a:hover::after, .links a:fo
   .c1 .cover, .c1 .card-meta {
     animation: baseline-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
-  .name { animation-delay: 90ms; }
-  .sub { animation-delay: 180ms; }
-  .desc { animation-delay: 270ms; }
-  .hero .cta { animation-delay: 360ms; }
-  .loc { animation-delay: 450ms; }
-  .work-title { animation-delay: 540ms; }
-  .c1 .cover { animation-delay: 630ms; }
-  .c1 .card-meta { animation-delay: 720ms; }
+  .name { animation-delay: 45ms; }
+  .sub { animation-delay: 90ms; }
+  .desc { animation-delay: 135ms; }
+  .hero .cta { animation-delay: 180ms; }
+  .loc { animation-delay: 225ms; }
+  .work-title { animation-delay: 270ms; }
+  .c1 .cover { animation-delay: 315ms; }
+  .c1 .card-meta { animation-delay: 360ms; }
 }
 
 /* ---------- scroll motion: the same baseline rise, once, as each block enters the screen ----------
@@ -305,12 +306,13 @@ a.co:hover::after, a.co:focus-visible::after, .links a:hover::after, .links a:fo
 .theme-toggle:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
 .theme-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .theme-toggle svg { width: 20px; height: 20px; overflow: visible; }
-.tt-core, .tt-rays, .tt-shadow { transform-box: view-box; transform-origin: 12px 12px; transition: transform .6s cubic-bezier(0.2, 0.7, 0.2, 1), opacity .4s ease; }
+.tt-core, .tt-rays, .tt-shadow { transform-box: view-box; transform-origin: 12px 12px; transition: transform .3s cubic-bezier(0.2, 0.7, 0.2, 1), opacity .2s ease; }   /* ui-wiki 2: clicks finish in 300ms */
 .tt-shadow { transform: translate(14px, -14px); }
 :root[data-theme="dark"] .tt-core { transform: scale(1.55); }
 :root[data-theme="dark"] .tt-rays { transform: rotate(-90deg) scale(0.4); opacity: 0; }
 :root[data-theme="dark"] .tt-shadow { transform: translate(4px, -4px); }
-.theme-toggle:active svg { transform: scale(0.9); }
+.theme-toggle svg { transition: transform .12s ease-out; }
+.theme-toggle:active svg { transform: scale(0.95); }   /* ui-wiki 6: subtle press, 0.95-1.05 */
 @media (prefers-reduced-motion: reduce) { .tt-core, .tt-rays, .tt-shadow { transition: none; } }
 
 /* the page swap itself is a circle growing out of the toggle (View Transitions), driven by theme.js */
@@ -371,6 +373,12 @@ a.co:hover::after, a.co:focus-visible::after, .links a:hover::after, .links a:fo
 .chip:hover { text-decoration: none; background: color-mix(in srgb, var(--cover) 85%, var(--ink)); }
 .chip:focus-visible { outline-offset: 2px; }
 
+/* ui-wiki 5: buttons give a little when pressed. ui-wiki 7: the chip's hover colour fades in 150ms.
+   The main button's hover is a gradient, which browsers can't fade, so it still switches straight away. */
+.cta, .chip { transition: transform .12s ease-out, background-color .15s ease; }
+.cta:active, .chip:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) { .cta:active, .chip:active { transform: none; } }
+
 /* the repo link: the secondary button at Small size, 48px tall */
 .chip { height: 48px; padding-inline: 20px; font-size: 18px; line-height: 24px; }
 
@@ -410,4 +418,78 @@ a.co:hover::after, a.co:focus-visible::after, .links a:hover::after, .links a:fo
   .fn-links.scrolls { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 16px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 16px), transparent); }
   .fn-links::-webkit-scrollbar { display: none; }
   .float-nav .theme-toggle { margin-left: 0; }
+}
+
+
+/* ---------- prototype: plain grid instead of the stack (open the home page with ?grid) ----------
+   The live site's 2 x 2 grid: each cover 592 x 384 with its meta under it. Motion stays small: the first row rises in
+   with the hero, the second row as it scrolls into view (reveal.js), and hovering anywhere on a card zooms its cover
+   and underlines its title. */
+@media (min-width: 900px) {
+  .grid-view .stack {
+    display: grid; grid-template-columns: repeat(2, calc(592 * var(--p)));
+    column-gap: calc(32 * var(--p)); row-gap: calc(32 * var(--p)); align-items: start;
+  }
+  .grid-view .stack .work-title { grid-column: 1 / -1; position: static; margin-bottom: calc(-7 * var(--p)); }
+  .grid-view .stack .card { position: static; height: auto; display: flex; flex-direction: column; gap: calc(32 * var(--p)); }
+  .grid-view .stack .cover { position: relative; height: calc(384 * var(--p)); }
+  .grid-view .stack .cover::after { display: none; }
+  .grid-view .stack .cover img.device { padding: 0; }
+  .grid-view .stack .card-meta { position: static; max-width: none; min-height: calc(176 * var(--p)); }
+  .grid-view .card-go, .grid-view .stack-tail, .grid-view .card-cap { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grid-view .c2 .cover, .grid-view .c2 .card-meta { animation: baseline-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .grid-view .c2 .cover { animation-delay: 355ms; }
+  .grid-view .c2 .card-meta { animation-delay: 400ms; }
+}
+@media (hover: hover) {
+  .grid-view .card:hover .cover img { transform: scale(1.02); }
+  .grid-view .card:hover .card-title a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+}
+
+/* ---------- Penpot pass (Dec 2026): Selected work as 3 cards in a row, Experience with a scope line ---------- */
+.xp-role { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.xp-d { color: var(--muted); font-size: 16px; line-height: 1.4; }
+.xp li { gap: 32px; align-items: flex-start; }
+@media (min-width: 900px) {
+  .home { grid-template-rows: repeat(8, calc(72 * var(--p))) auto; }
+  .work-grid {
+    grid-area: 9 / 1 / span 1 / span 12; display: grid;
+    grid-template-columns: repeat(3, calc(384 * var(--p))); column-gap: calc(32 * var(--p)); row-gap: calc(32 * var(--p)); align-items: start;
+  }
+  .work-grid .work-title { grid-column: 1 / -1; height: calc(64 * var(--p)); margin-top: calc(8 * var(--p)); }
+  .work-grid .card-meta { min-height: calc(176 * var(--p)); }
+  .work-grid .card { display: flex; flex-direction: column; gap: calc(32 * var(--p)); }
+  .work-grid .cover { height: calc(280 * var(--p)); }
+  .xp-d { font-size: calc(16 * var(--p)); }
+  .xp .year { width: calc(110 * var(--p)); }
+  .cta { grid-area: 6 / 1 / span 1 / span 3; justify-self: start; width: calc(210 * var(--p)); }
+  .exp-title { grid-area: 11 / 1 / span 1 / span 4; }
+  .xp { grid-area: 11 / 5 / span 4 / span 8; }
+  .about-title { grid-area: 15 / 1 / span 1 / span 4; top: calc(54 * var(--p)); }
+  .about-text { grid-area: 15 / 5 / span 2 / span 8; top: calc(70 * var(--p)); }
+  .ftitle { grid-area: 21 / 1 / span 1 / span 12; }
+  .fcta { grid-area: 22 / 1 / span 1 / span 3; }
+  .clock { grid-area: 23 / 9 / span 1 / span 4; }
+  .links { grid-area: 23 / 1 / span 1 / span 8; }
+}
+@media (max-width: 899.98px) {
+  .work-grid { display: contents; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .c2 .cover, .c2 .card-meta, .c3 .cover, .c3 .card-meta { animation: baseline-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .c2 .cover { animation-delay: 345ms; } .c2 .card-meta { animation-delay: 390ms; }
+  .c3 .cover { animation-delay: 375ms; } .c3 .card-meta { animation-delay: 420ms; }
+}
+
+/* the arrow after "Say Hello": flex drops the space, so the gap stands in for it */
+.cta { gap: 0.3em; }
+@media (max-width: 899.98px) {
+  /* phones: role and year share the first line, the scope runs full width under them */
+  .xp li { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; row-gap: 4px; }
+  .xp-role { display: contents; }
+  .xp-t { grid-area: 1 / 1; }
+  .xp .year { grid-area: 1 / 2; flex-basis: auto; }
+  .xp-d { grid-area: 2 / 1 / span 1 / span 2; font-size: 14px; }
 }
