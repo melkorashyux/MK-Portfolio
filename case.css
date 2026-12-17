@@ -1,5 +1,5 @@
 /* Case study pages. Loaded after home.css and reuses its tokens, header, buttons and footer.
-   Same 1440 frame: 12 x 72px columns, 32px gutters, 112px margins, 104px row step, 8px baseline.
+   Same 1440 frame: 12 x 72px columns, 32px gutters, 112px margins, 104px row step, 4px spacing grid. Spacing comes from the tokens in home.css.
    Each section is its own grid; rows inside a section are counted from 1. */
 
 .cs-kicker { font-weight: 500; color: var(--muted); }
@@ -16,11 +16,11 @@
 .cs-why b { font-weight: 600; }
 .cs-media { background: var(--cover); overflow: hidden; }
 .cs-media img, .cs-media video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0% 0%; }
-.cs-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; background: var(--cover); }
+.cs-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: var(--gap-block); background: var(--cover); }
 .cs-ph span { font-size: 14px; line-height: 16px; font-weight: 500; color: var(--faint); max-width: 28em; }
 /* a quote: the words in the goal style, who said it in a small grey label under them */
 .cs-quote blockquote { margin: 0; }
-.cs-count { font-weight: 400; color: var(--muted); margin-left: 6px; }
+.cs-count { font-weight: 400; color: var(--muted); margin-left: var(--gap-part); }
 .cs-media.contain img { object-fit: contain; background: #FFFFFF; }
 /* transparent device mockups: show the whole image on the theme's cover color */
 .cs-media img.device { object-fit: contain; object-position: 50% 50%; }
@@ -35,7 +35,7 @@
 .cs-next { letter-spacing: -0.04em; }
 .cs-next a:hover { text-decoration: none; opacity: 0.7; }
 /* previous / next case study: small grey label over a title; the title underlines on hover */
-.pn { display: flex; flex-direction: column; gap: 8px; }
+.pn { display: flex; flex-direction: column; gap: var(--gap-pair); }
 .pn:hover { text-decoration: none; }
 .pn.r { align-items: flex-end; text-align: right; }
 .pn-label { font-weight: 500; color: var(--muted); }
@@ -46,15 +46,15 @@
 
 /* ---------- desktop ---------- */
 @media (min-width: 900px) {
-  .case { --p: min(1px, calc(100vw / 1440)); width: calc(1440 * var(--p)); margin-inline: auto; padding-bottom: calc(104 * var(--p)); }
+  .case { width: calc(1440 * var(--p)); margin-inline: auto; padding-bottom: var(--gap-section); }
   .cs-grid {
     display: grid;
-    grid-template-columns: repeat(12, calc(72 * var(--p)));
-    grid-auto-rows: calc(72 * var(--p));
-    column-gap: calc(32 * var(--p)); row-gap: calc(32 * var(--p));
-    padding: calc(136 * var(--p)) calc(112 * var(--p)) 0;   /* one empty row (104) + the 32 gutter between sections */
+    grid-template-columns: repeat(12, var(--module));
+    grid-auto-rows: var(--module);
+    column-gap: var(--gap-group); row-gap: var(--gap-group);
+    padding: calc(var(--gap-section) + var(--gap-group)) var(--page-x) 0;   /* one empty module (104) + the gutter between sections */
   }
-  .cs-grid.first { padding-top: calc(32 * var(--p)); }
+  .cs-grid.first { padding-top: var(--gap-group); }
   .cs-grid > *, .cs-grid header.top > *, .cs-grid .h-nav a { min-width: 0; position: relative; }
 
   .cs-kicker, .cs-label, .cs-next-label { font-size: calc(14 * var(--p)); line-height: calc(16 * var(--p)); }
@@ -64,18 +64,16 @@
   .cs-row-t, .cs-row-d, .cs-list li { font-size: calc(20 * var(--p)); line-height: calc(28 * var(--p)); }
   .cs-tldr { font-size: calc(24 * var(--p)); line-height: calc(32 * var(--p)); }
   .cs-goal, .cs-dt { font-size: calc(32 * var(--p)); line-height: calc(40 * var(--p)); }
-  .cs-quote figcaption { margin-top: calc(24 * var(--p)); }
-  .cs-list { gap: calc(24 * var(--p)); }
+  .cs-list { gap: var(--gap-block); }   /* 28 line + 24 = 52, half a module, so two rows fill one */
   .cs-list.cs-tight { gap: 0; }
-  .cs-tight li { line-height: calc(28 * var(--p)); padding-block: calc(6 * var(--p)); }
-  .cs-why { margin-top: calc(16 * var(--p)); }
-  .cs-list.cs-minds { display: grid; grid-template-columns: subgrid; column-gap: calc(32 * var(--p)); row-gap: 0; align-content: start; }   /* start: rows keep their own height instead of stretching to fill the area */
-  .cs-minds li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; column-gap: calc(32 * var(--p)); }
+  .cs-tight li { line-height: calc(32 * var(--p)); padding-block: var(--space-1); }   /* 4 + 32 + 4 = 40 per row */
+  .cs-list.cs-minds { display: grid; grid-template-columns: subgrid; column-gap: var(--gap-group); row-gap: 0; align-content: start; }   /* start: rows keep their own height instead of stretching to fill the area */
+  .cs-minds li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; column-gap: var(--gap-group); }
   .cs-minds li b { grid-column: 1 / span 3; }
   .cs-minds li span { grid-column: 4 / span 9; }
   .pn-label { font-size: calc(14 * var(--p)); line-height: calc(16 * var(--p)); }
   .pn-t { font-size: calc(32 * var(--p)); line-height: calc(40 * var(--p)); }
-  .pn { gap: calc(8 * var(--p)); align-self: end; }
+  .pn { align-self: end; }
 
   /* hero title: 120/72, Switzer's baseline lands 80px into the line, shift -8 onto the module's bottom edge */
   .cs-h1 { font-size: calc(120 * var(--p)); line-height: calc(72 * var(--p)); top: calc(-8 * var(--p)); white-space: nowrap; }
@@ -92,61 +90,51 @@
 
 /* ---------- phone ---------- */
 @media (max-width: 899.98px) {
-  .case { padding-bottom: 80px; }
-  .cs-grid { display: flex; flex-direction: column; gap: 16px; padding: 72px max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px)); }
-  .cs-grid.first { padding-top: 24px; }
+  .case { padding-bottom: var(--gap-section); }
+  .cs-grid { display: flex; flex-direction: column; gap: var(--gap-block); padding: var(--gap-section) max(var(--page-x), env(safe-area-inset-right, 0px)) 0 max(var(--page-x), env(safe-area-inset-left, 0px)); }
+  .cs-grid.first { padding-top: var(--space-6); }
   .cs-grid > * { grid-area: auto !important; align-self: stretch !important; }
-  .cs-grid .gap-top { margin-top: 24px; }
+  .cs-grid .gap-top { margin-top: var(--space-6); }
   .cs-kicker, .cs-label, .cs-next-label { font-size: 14px; line-height: 16px; }
-  .cs-value { font-size: 16px; line-height: 20px; margin-bottom: 8px; }
+  .cs-value { font-size: 16px; line-height: 20px; margin-bottom: var(--gap-pair); }
   .cs-p, .cs-row-t, .cs-row-d, .cs-list li, .cs-why { font-size: 16px; line-height: 24px; }
-  .cs-row-d { margin-bottom: 8px; }
+  .cs-row-d { margin-bottom: var(--gap-pair); }
   .cs-tldr { font-size: 18px; line-height: 24px; }
   .cs-goal, .cs-dt { font-size: 24px; line-height: 32px; }
-  .cs-quote figcaption { margin-top: 16px; }
-  .cs-list { gap: 16px; }
-  .cs-list.cs-tight { gap: 4px; }
-  .cs-why { margin-top: 12px; }
-  .cs-minds.cs-tight { gap: 16px; }
-  .cs-pn { flex-direction: row !important; justify-content: space-between; gap: 24px !important; }
+  .cs-list { gap: var(--gap-block); }
+  .cs-list.cs-tight { gap: var(--gap-pair); }   /* a little air between wrapped items */
+  .cs-minds.cs-tight { gap: var(--gap-block); }
+  .cs-pn { flex-direction: row !important; justify-content: space-between; gap: var(--gap-group) !important; }
   .cs-pn .pn { flex: 1 1 0; min-width: 0; }
   .pn-label { font-size: 14px; line-height: 16px; }
   .pn-t { font-size: 24px; line-height: 32px; }
-  .cs-h1 { font-size: min(64px, 16vw); line-height: 1; margin-top: 48px; }
+  .cs-h1 { font-size: min(64px, 16vw); line-height: 1; margin-top: var(--space-12); }
   .cs-media { aspect-ratio: 16 / 10; }
   .cs-stat { font-size: 48px; line-height: 56px; }
   .cs-next { font-size: 40px; line-height: 52px; text-align: center; }
   .cs-head { display: none; }
-  .case .contact { padding-top: 56px; }
+  .case .contact { padding-top: 0; }   /* the section around it already brings the section gap */
 }
 
-/* ---------- spacing rules ----------
-   One scale on the 4px grid:
-   8   a label and what it labels (label → title, label → value, label → text)
-   24  a title to its text (16 on phones)
-   16  a paragraph to the paragraph that follows it (12 on phones) */
-.cs-label + .cs-dt, .cs-label + .cs-value { margin-top: 8px; }
-.cs-dt + .cs-p { margin-top: 16px; }
-@media (min-width: 900px) {
-  .cs-label + .cs-dt, .cs-label + .cs-value { margin-top: calc(8 * var(--p)); }
-  .cs-dt + .cs-p { margin-top: calc(24 * var(--p)); }
-}
+/* ---------- spacing inside a block (tokens in home.css) ----------
+   label → title, label → value: --gap-pair    a title → its text: --gap-block
+   text → its "Why", a quote → who said it: --gap-item */
+.cs-label + .cs-dt, .cs-label + .cs-value { margin-top: var(--gap-pair); }
+.cs-dt + .cs-p { margin-top: var(--gap-block); }
+.cs-why { margin-top: var(--gap-item); }
+.cs-quote figcaption { margin-top: var(--gap-item); }
 
 /* ---------- bullets for item lists ----------
    Hanging bullets: the dot sits in the gutter to the left, so the words keep the same left edge as the
    rest of the page. The Six Minds list is a definition list (name + question), so it has no bullets. */
 .cs-tight:not(.cs-minds) li { position: relative; }
 .cs-tight:not(.cs-minds) li::before {
-  content: ""; position: absolute; left: -16px; top: 9.5px;   /* phone: centred on the first 24px line */
+  content: ""; position: absolute; left: calc(var(--space-3) * -1); top: calc(12px - 2.5px);   /* phone: in the margin, centred on the first 24px line */
   width: 5px; height: 5px; border-radius: 50%; background: var(--muted);
 }
-@media (max-width: 899.98px) {
-  .cs-list.cs-tight:not(.cs-minds) { gap: 8px; }   /* a little air between wrapped items */
-  .cs-tight:not(.cs-minds) li::before { left: -13px; }
-}
 @media (min-width: 900px) {
-  /* desktop rows: 6px padding + 28px line, so the first line's centre is 20px down */
-  .cs-tight:not(.cs-minds) li::before { left: calc(-20 * var(--p)); top: calc(17.5 * var(--p)); width: calc(5 * var(--p)); height: calc(5 * var(--p)); }
+  /* desktop rows: 4 padding + 32 line, so the first line's centre is 20 down */
+  .cs-tight:not(.cs-minds) li::before { left: calc(var(--space-5) * -1); top: calc(17.5 * var(--p)); width: calc(5 * var(--p)); height: calc(5 * var(--p)); }
 }
 
 /* Outcome: a link to one live result under the stat (Website builder) */
