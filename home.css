@@ -120,9 +120,9 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: var(--space-1);
 .cover img.device { object-fit: contain; }
 .card-meta { display: flex; flex-direction: column; gap: var(--gap-pair); }   /* kicker → title → description */
 .card-kicker { font-weight: 500; color: var(--muted); }
-.card-title { font-weight: 500; letter-spacing: -0.03em; }
+.card-title { font-weight: 500; letter-spacing: -0.03em; text-wrap: balance; }
 .card-desc { font-weight: 400; color: var(--soft); }
-.section-title { font-family: var(--serif); font-weight: 400; letter-spacing: -0.04em; }
+.section-title { font-family: var(--serif); font-weight: 400; letter-spacing: -0.04em; text-wrap: balance; }
 .about-text { font-weight: 400; }
 
 /* Experience: role (with its scope line) on the left, year on the right, a hairline between rows */
@@ -138,7 +138,7 @@ a.co { color: inherit; text-decoration: none; white-space: nowrap; }
 .links a { white-space: nowrap; }
 a.co::after, .links a::after {
   content: "\2197" / ""; display: inline-block; margin-left: 0.12em; font-size: 0.8em; line-height: 1;   /* a letter's width, set in em like kerning */
-  color: var(--muted); transition: color .2s ease, transform .2s ease;
+  color: var(--muted); transition: color .15s ease-out, transform .15s ease-out;
 }
 a.co:hover, .links a:hover { text-decoration: none; }
 a.co:hover::after, a.co:focus-visible::after, .links a:hover::after, .links a:focus-visible::after { color: currentColor; transform: translate(0.08em, -0.08em); }
@@ -318,6 +318,7 @@ a.co:hover::after, a.co:focus-visible::after, .links a:hover::after, .links a:fo
   appearance: none; border: 0; padding: 0; background: transparent; color: var(--ink); cursor: pointer;
   width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center;
 }
+.theme-toggle { transition: background-color .15s ease-out; }
 .theme-toggle:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
 .theme-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .theme-toggle svg { width: 20px; height: 20px; overflow: visible; transition: transform .12s ease-out; }
@@ -347,14 +348,14 @@ a.co:hover::after, a.co:focus-visible::after, .links a:hover::after, .links a:fo
   background: color-mix(in srgb, var(--paper) 78%, transparent);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent), 0 6px 24px color-mix(in srgb, var(--ink) 8%, transparent);
-  opacity: 0; translate: -50% 12px; pointer-events: none; transition: opacity .3s ease, translate .3s ease;
+  opacity: 0; translate: -50% 12px; pointer-events: none; transition: opacity .24s cubic-bezier(0.2, 0.7, 0.2, 1), translate .24s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .float-nav.on { opacity: 1; translate: -50% 0; pointer-events: auto; }
 .fn-logo { display: block; width: 30px; margin-right: var(--space-2); color: var(--ink); }
 .fn-logo svg { display: block; width: 100%; height: auto; }
 .fn-logo:hover { text-decoration: none; }
 .fn-links { display: flex; gap: var(--gap-part); }
-.fn-links a { padding: var(--space-3) var(--space-4); border-radius: 999px; font-size: 14px; line-height: 16px; font-weight: 500; color: var(--soft); white-space: nowrap; transition: background .2s ease, color .2s ease; }
+.fn-links a { padding: var(--space-3) var(--space-4); border-radius: 999px; font-size: 14px; line-height: 16px; font-weight: 500; color: var(--soft); white-space: nowrap; transition: background-color .15s ease-out, color .15s ease-out; }
 .fn-links a:hover { text-decoration: none; color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .fn-links a.is-on { color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); }
 .float-nav .theme-toggle { position: static; grid-area: auto; width: 40px; height: 40px; margin: 0; }
@@ -411,3 +412,16 @@ a.co:hover::after, a.co:focus-visible::after, .links a:hover::after, .links a:fo
   .h-nav a[href$="#experience"] { display: none; }
   .float-nav { display: none; }
 }
+
+/* ---------- interface review (userinterface-wiki), Dec 2026 ---------- */
+/* ux-fitts-target-size: small text links get a 32px tall hit area on desktop (padding + equal negative margin,
+   so nothing moves). Phones already get 44px above. */
+@media (min-width: 900px) {
+  .links a, .xp a.co, .cs-live a.co { display: inline-block; padding-block: var(--space-1); margin-block: calc(var(--space-1) * -1); }
+}
+/* physics-active-state: the case-study cards and the next/previous links give a little when pressed */
+.card .cover, .pn { transition: transform .12s ease-out; }
+.card:active .cover, .pn:active { transform: scale(0.98); }
+@media (prefers-reduced-motion: reduce) { .card:active .cover, .pn:active { transform: none; } }
+/* type-tabular-nums-for-data: the stat figures don't shift width */
+.cs-stat { font-variant-numeric: tabular-nums; }

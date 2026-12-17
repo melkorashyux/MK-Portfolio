@@ -39,7 +39,7 @@
 .pn:hover { text-decoration: none; }
 .pn.r { align-items: flex-end; text-align: right; }
 .pn-label { font-weight: 500; color: var(--muted); }
-.pn-t { font-weight: 500; letter-spacing: -0.03em; color: var(--ink); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: text-decoration-color .2s ease; }
+.pn-t { font-weight: 500; letter-spacing: -0.03em; color: var(--ink); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: text-decoration-color .15s ease-out; }
 .pn:hover .pn-t, .pn:focus-visible .pn-t { text-decoration-color: currentColor; }
 /* ui-wiki 10: headings that wrap break into even lines */
 .cs-goal, .cs-dt, .pn-t { text-wrap: balance; }
