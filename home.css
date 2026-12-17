@@ -243,8 +243,8 @@ a.co:hover::after, a.co:focus-visible::after, .links a:hover::after, .links a:fo
 
   .section-title { font-size: 42px; line-height: 48px; }
   .work, .about, .experience { display: flex; flex-direction: column; padding-top: var(--gap-section); }
-  .work-grid { display: flex; flex-direction: column; gap: var(--gap-group); }
-  .work-title { margin-bottom: calc(var(--gap-block) - var(--gap-group)); }   /* title → its cards: a block gap, not a group gap */
+  .work-grid { display: flex; flex-direction: column; gap: var(--space-12); }   /* card → card: 48, three times the 16 inside a card, so each project reads as its own unit */
+  .work-title { margin-bottom: calc(var(--gap-block) - var(--space-12)); }   /* title → its cards: a block gap, not a group gap */
   .about, .experience { gap: var(--gap-block); }
   .card { display: flex; flex-direction: column; gap: var(--gap-block); }
   .card .cover { aspect-ratio: 592 / 384; }
