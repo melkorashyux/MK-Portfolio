@@ -99,15 +99,15 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: var(--space-1);
 .mk svg { display: block; width: 100%; height: auto; }
 .small { font-weight: 500; color: var(--muted); }
 /* hero: the name stays big; the two lines under it are quieter, so the jump in size is smaller */
-.name { font-family: var(--serif); font-weight: 400; letter-spacing: -0.056em; }
-.sub { font-weight: 400; letter-spacing: -0.04em; }
+.name { font-family: var(--serif); font-weight: 400; letter-spacing: -0.045em; }
+.sub { font-weight: 400; letter-spacing: -0.03em; }
 /* type system: three weights only (400 regular, 500 medium, 600 semibold); grey is done with color, not thin weights */
-.desc { font-weight: 400; color: var(--muted); letter-spacing: -0.024em; }
-.ftitle { font-family: var(--serif); font-weight: 400; letter-spacing: -0.04em; }
+.desc { font-weight: 400; color: var(--muted); letter-spacing: -0.02em; }
+.ftitle { font-family: var(--serif); font-weight: 400; letter-spacing: -0.03em; }
 .cta {
   display: flex; align-items: center; justify-content: center; gap: var(--gap-pair);   /* the arrow belongs to the words */
   background: var(--ink); color: #FFFFFF; border-radius: 999px;
-  font-weight: 600; letter-spacing: -0.02em;
+  font-weight: 600; letter-spacing: -0.015em;
 }
 .cta:hover { text-decoration: none; background: #2A2A2A; }
 .cover { background: var(--cover); overflow: hidden; display: flex; align-items: center; justify-content: center; }
@@ -120,9 +120,9 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: var(--space-1);
 .cover img.device { object-fit: contain; }
 .card-meta { display: flex; flex-direction: column; gap: var(--gap-pair); }   /* kicker → title → description */
 .card-kicker { font-weight: 500; color: var(--muted); }
-.card-title { font-weight: 500; letter-spacing: -0.03em; text-wrap: balance; }
+.card-title { font-weight: 500; letter-spacing: -0.025em; text-wrap: balance; }
 .card-desc { font-weight: 400; color: var(--soft); }
-.section-title { font-family: var(--serif); font-weight: 400; letter-spacing: -0.04em; text-wrap: balance; }
+.section-title { font-family: var(--serif); font-weight: 400; letter-spacing: -0.03em; text-wrap: balance; }
 .about-text { font-weight: 400; }
 
 /* Experience: role (with its scope line) on the left, year on the right, a hairline between rows */

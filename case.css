@@ -3,16 +3,16 @@
    Each section is its own grid; rows inside a section are counted from 1. */
 
 .cs-kicker { font-weight: 500; color: var(--muted); }
-.cs-h1 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.04em; }
-.cs-tldr { font-weight: 400; letter-spacing: -0.02em; }
+.cs-h1 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.03em; }
+.cs-tldr { font-weight: 400; letter-spacing: -0.015em; }
 .cs-label { font-weight: 500; color: var(--muted); }
 .cs-value { font-weight: 400; color: var(--ink); }
 .cs-p { font-weight: 400; color: var(--ink); }
 .cs-p.grey, .cs-row-d { color: var(--muted); }
-.cs-goal { font-weight: 500; letter-spacing: -0.03em; }
+.cs-goal { font-weight: 500; letter-spacing: -0.025em; }
 .cs-row-t, .cs-stat, .cs-next { font-weight: 600; }
 .cs-row-t { letter-spacing: 0; }
-.cs-dt { font-weight: 500; letter-spacing: -0.03em; }
+.cs-dt { font-weight: 500; letter-spacing: -0.025em; }
 .cs-why b { font-weight: 600; }
 .cs-media { background: var(--cover); overflow: hidden; }
 .cs-media img, .cs-media video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0% 0%; }
@@ -24,7 +24,7 @@
 .cs-media.contain img { object-fit: contain; background: #FFFFFF; }
 /* transparent device mockups: show the whole image on the theme's cover color */
 .cs-media img.device { object-fit: contain; object-position: 50% 50%; }
-.cs-stat { letter-spacing: -0.04em; }
+.cs-stat { letter-spacing: -0.03em; }
 .cs-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .cs-list b { font-weight: 600; }
 .cs-tight li { font-weight: 400; }
@@ -32,14 +32,14 @@
 /* six minds: name in cols 1-3, question in cols 4-12, like the Findings rows */
 .cs-minds li { display: flex; flex-direction: column; }
 .cs-next-label { font-weight: 500; color: var(--muted); }
-.cs-next { letter-spacing: -0.04em; }
+.cs-next { letter-spacing: -0.03em; }
 .cs-next a:hover { text-decoration: none; opacity: 0.7; }
 /* previous / next case study: small grey label over a title; the title underlines on hover */
 .pn { display: flex; flex-direction: column; gap: var(--gap-pair); }
 .pn:hover { text-decoration: none; }
 .pn.r { align-items: flex-end; text-align: right; }
 .pn-label { font-weight: 500; color: var(--muted); }
-.pn-t { font-weight: 500; letter-spacing: -0.03em; color: var(--ink); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: text-decoration-color .15s ease-out; }
+.pn-t { font-weight: 500; letter-spacing: -0.025em; color: var(--ink); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: text-decoration-color .15s ease-out; }
 .pn:hover .pn-t, .pn:focus-visible .pn-t { text-decoration-color: currentColor; }
 /* ui-wiki 10: headings that wrap break into even lines */
 .cs-goal, .cs-dt, .pn-t { text-wrap: balance; }
